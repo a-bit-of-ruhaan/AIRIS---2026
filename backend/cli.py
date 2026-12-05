@@ -118,48 +118,59 @@ def cmd_ingest_csv(
     return 0
 
 
+def _parse_horizons_arg(raw: str) -> tuple[int, ...]:
+    vals = tuple(int(x.strip()) for x in raw.split(",") if x.strip())
+    if not vals:
+        raise ValueError("At least one horizon day must be provided.")
+    return vals
+
+
 def cmd_collect_serpapi(
-    db_path: Path | None = None,
-    max_routes: int = 10,
+    db_path: Path | str | None = None,
+    max_routes: int = 6,
+    horizons: Sequence[int] = (7, 14, 21, 30),
+    period_type: PeriodType | None = None,
     overwrite: bool = False,
 ) -> int:
-    """Collect live Indian domestic fares via SerpApi Google Flights API into real.db."""
-    resolved_db = db_path or DEFAULT_REAL_DB
-    if overwrite or not resolved_db.exists():
-        cmd_init_db("real", db_path=resolved_db, valid_from="2026-01-01", overwrite=overwrite)
+    """Collect live Indian domestic fares via SerpApi Google Flights API into real store."""
+    resolved_db = db_path or _default_real_db()
+    if overwrite or not database_is_initialised(resolved_db, "real"):
+        cmd_init_db("real", db_path=resolved_db, period_type=period_type, valid_from="2026-01-01", overwrite=True)
     conn = get_rw_connection(resolved_db, expected_origin="real")
     try:
-        summary = collect_serpapi_live(conn, max_routes=max_routes)
+        summary = collect_serpapi_live(conn, max_routes=max_routes, horizons=horizons)
         normalise_raw_quotes(conn, series_type="A", price_concept="all_inclusive")
         res = compute_and_materialise_indexes(conn, series_types=("A", "B"))
     finally:
         conn.close()
     print(
         f"SerpApi run {summary['run_id']} ({summary['status']}): captured {summary['quotes_captured']} "
-        f"live quotes; materialised {res['index_values_written']} index records."
+        f"live quotes across horizons {list(horizons)}; materialised {res['index_values_written']} index records."
     )
     return 0
 
 
 def cmd_collect_travelpayouts(
-    db_path: Path | None = None,
-    max_routes: int = 12,
+    db_path: Path | str | None = None,
+    max_routes: int = 8,
+    horizons: Sequence[int] = (7, 14, 21, 30, 45, 60),
+    period_type: PeriodType | None = None,
     overwrite: bool = False,
 ) -> int:
-    """Collect Indian domestic fares via Travelpayouts Aviasales v3 API into real.db."""
-    resolved_db = db_path or DEFAULT_REAL_DB
-    if overwrite or not resolved_db.exists():
-        cmd_init_db("real", db_path=resolved_db, valid_from="2026-01-01", overwrite=overwrite)
+    """Collect Indian domestic fares via Travelpayouts Aviasales v3 API into real store."""
+    resolved_db = db_path or _default_real_db()
+    if overwrite or not database_is_initialised(resolved_db, "real"):
+        cmd_init_db("real", db_path=resolved_db, period_type=period_type, valid_from="2026-01-01", overwrite=True)
     conn = get_rw_connection(resolved_db, expected_origin="real")
     try:
-        summary = collect_travelpayouts_live(conn, max_routes=max_routes)
+        summary = collect_travelpayouts_live(conn, max_routes=max_routes, horizons=horizons)
         normalise_raw_quotes(conn, series_type="A", price_concept="all_inclusive")
         res = compute_and_materialise_indexes(conn, series_types=("A", "B"))
     finally:
         conn.close()
     print(
         f"Travelpayouts run {summary['run_id']} ({summary['status']}): captured {summary['quotes_captured']} "
-        f"live quotes; materialised {res['index_values_written']} index records."
+        f"live quotes across horizons {list(horizons)}; materialised {res['index_values_written']} index records."
     )
     return 0
 
@@ -266,7 +277,9 @@ def build_parser() -> argparse.ArgumentParser:
         "collect-serpapi",
         help="Fetch live Indian domestic fares via SerpApi Google Flights API (requires SERPAPI_API_KEY).",
     )
-    serpapi_parser.add_argument("--max-routes", type=int, default=10)
+    serpapi_parser.add_argument("--max-routes", type=int, default=6)
+    serpapi_parser.add_argument("--horizons", default="7,14,21,30")
+    serpapi_parser.add_argument("--period-type", choices=("weekly", "daily"), default=None)
     serpapi_parser.add_argument("--db", type=Path, default=None)
     serpapi_parser.add_argument("--overwrite", action="store_true")
 
@@ -274,7 +287,9 @@ def build_parser() -> argparse.ArgumentParser:
         "collect-travelpayouts",
         help="Fetch Indian domestic fares via Travelpayouts v3 Data API (requires TRAVELPAYOUTS_TOKEN).",
     )
-    tp_parser.add_argument("--max-routes", type=int, default=12)
+    tp_parser.add_argument("--max-routes", type=int, default=8)
+    tp_parser.add_argument("--horizons", default="7,14,21,30,45,60")
+    tp_parser.add_argument("--period-type", choices=("weekly", "daily"), default=None)
     tp_parser.add_argument("--db", type=Path, default=None)
     tp_parser.add_argument("--overwrite", action="store_true")
 
@@ -347,12 +362,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         return cmd_collect_serpapi(
             db_path=args.db,
             max_routes=args.max_routes,
+            horizons=_parse_horizons_arg(args.horizons),
+            period_type=args.period_type,
             overwrite=args.overwrite,
         )
     if args.command == "collect-travelpayouts":
         return cmd_collect_travelpayouts(
             db_path=args.db,
             max_routes=args.max_routes,
+            horizons=_parse_horizons_arg(args.horizons),
+            period_type=args.period_type,
             overwrite=args.overwrite,
         )
     if args.command == "collect-amadeus":
