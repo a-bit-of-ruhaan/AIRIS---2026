@@ -104,28 +104,69 @@ def normalise_raw_quotes(
     staged: list[dict[str, Any]] = []
     mad_groups: dict[tuple[str, str, int, str], list[float]] = defaultdict(list)
 
+    # Preload cell cache in 1 query and batch-insert any missing cells
+    cell_cache: dict[tuple[str, str, str, str, int, str], int] = {
+        (
+            str(c["route_id"]),
+            str(c["carrier"]),
+            str(c["cabin"]),
+            str(c["product_identity"]),
+            int(c["horizon_days"]),
+            str(c["source"]),
+        ): int(c["cell_id"])
+        for c in conn.execute(
+            "SELECT cell_id, route_id, carrier, cabin, product_identity, horizon_days, source FROM cell"
+        ).fetchall()
+    }
+
+    parsed_rows: list[tuple[Any, str, str, str, str, str, dict[str, Any]]] = []
+    missing_cells: dict[tuple[str, str, str, str, int, str], str] = {}
+    for r in raw_rows:
+        route_id = routes.get((str(r["origin"]), str(r["destination"])))
+        if route_id is None:
+            continue
+        parsed = json.loads(str(r["parsed_fields_json"]))
+        carrier = str(parsed.get("carrier") or "UNK")
+        cabin = str(parsed.get("cabin") or "Economy")
+        product_identity, identity_method = resolve_product_identity(parsed)
+        c_key = (route_id, carrier, cabin, product_identity, int(r["horizon_days"]), str(r["source"]))
+        if c_key not in cell_cache and c_key not in missing_cells:
+            missing_cells[c_key] = identity_method
+        parsed_rows.append((r, route_id, carrier, cabin, product_identity, identity_method, parsed))
+
     with conn:
+        if missing_cells:
+            conn.executemany(
+                """
+                INSERT INTO cell (
+                    route_id, carrier, cabin, product_identity,
+                    identity_method, horizon_days, source
+                ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(route_id, carrier, cabin, product_identity, horizon_days, source) DO NOTHING
+                """,
+                [
+                    (k[0], k[1], k[2], k[3], id_method, k[4], k[5])
+                    for k, id_method in missing_cells.items()
+                ],
+            )
+            cell_cache = {
+                (
+                    str(c["route_id"]),
+                    str(c["carrier"]),
+                    str(c["cabin"]),
+                    str(c["product_identity"]),
+                    int(c["horizon_days"]),
+                    str(c["source"]),
+                ): int(c["cell_id"])
+                for c in conn.execute(
+                    "SELECT cell_id, route_id, carrier, cabin, product_identity, horizon_days, source FROM cell"
+                ).fetchall()
+            }
+
         conn.execute("DELETE FROM observation")
 
-        for r in raw_rows:
-            route_id = routes.get((str(r["origin"]), str(r["destination"])))
-            if route_id is None:
-                continue
-            parsed = json.loads(str(r["parsed_fields_json"]))
-            carrier = str(parsed.get("carrier") or "UNK")
-            cabin = str(parsed.get("cabin") or "Economy")
-            product_identity, identity_method = resolve_product_identity(parsed)
-
-            cell_id = _get_or_create_cell(
-                conn,
-                route_id=route_id,
-                carrier=carrier,
-                cabin=cabin,
-                product_identity=product_identity,
-                identity_method=identity_method,
-                horizon_days=int(r["horizon_days"]),
-                source=str(r["source"]),
-            )
+        for r, route_id, carrier, cabin, product_identity, _id_method, parsed in parsed_rows:
+            cell_id = cell_cache[(route_id, carrier, cabin, product_identity, int(r["horizon_days"]), str(r["source"]))]
 
             col_date = date.fromisoformat(str(r["collection_date"]))
             dep_date = date.fromisoformat(str(r["departure_date"]))
@@ -202,6 +243,7 @@ def normalise_raw_quotes(
         duplicate_count = 0
         degraded_count = 0
 
+        obs_batch: list[tuple[Any, ...]] = []
         for row in staged:
             is_outlier = 0
             outlier_z = 0.0
@@ -227,14 +269,7 @@ def normalise_raw_quotes(
             if row["is_degraded_run"] == 1:
                 degraded_count += 1
 
-            conn.execute(
-                """
-                INSERT INTO observation (
-                    raw_id, cell_id, collection_date, period_id, departure_date,
-                    price_used, base_fare, taxes, is_valid, rejection_reason,
-                    is_duplicate, is_outlier, outlier_z, is_degraded_run
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """,
+            obs_batch.append(
                 (
                     row["raw_id"],
                     row["cell_id"],
@@ -250,7 +285,19 @@ def normalise_raw_quotes(
                     is_outlier,
                     outlier_z,
                     row["is_degraded_run"],
-                ),
+                )
+            )
+
+        if obs_batch:
+            conn.executemany(
+                """
+                INSERT INTO observation (
+                    raw_id, cell_id, collection_date, period_id, departure_date,
+                    price_used, base_fare, taxes, is_valid, rejection_reason,
+                    is_duplicate, is_outlier, outlier_z, is_degraded_run
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                obs_batch,
             )
 
     return {

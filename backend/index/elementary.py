@@ -68,18 +68,13 @@ def compute_cell_prices(
             "DELETE FROM cell_price WHERE series_type = ? AND price_concept = ?",
             (series_type, price_concept),
         )
+        cp_batch = []
         for (cell_id, p_id), items in sorted(grouped.items(), key=lambda x: (x[0][1], x[0][0])):
             obs_ids = [item[0] for item in items]
             log_prices = np.array([math.log(item[1]) for item in items], dtype=float)
             geom_mean = float(math.exp(float(np.mean(log_prices))))
             dispersion = float(np.std(log_prices, ddof=1)) if len(log_prices) > 1 else 0.0
-            conn.execute(
-                """
-                INSERT INTO cell_price (
-                    cell_id, period_id, series_type, price_concept,
-                    geom_mean, obs_count, dispersion, valid_obs_ids_json
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                """,
+            cp_batch.append(
                 (
                     cell_id,
                     p_id,
@@ -89,6 +84,16 @@ def compute_cell_prices(
                     len(obs_ids),
                     round(dispersion, 6),
                     json.dumps(obs_ids),
-                ),
+                )
+            )
+        if cp_batch:
+            conn.executemany(
+                """
+                INSERT INTO cell_price (
+                    cell_id, period_id, series_type, price_concept,
+                    geom_mean, obs_count, dispersion, valid_obs_ids_json
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                cp_batch,
             )
     return len(grouped)

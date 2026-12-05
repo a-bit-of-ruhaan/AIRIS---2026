@@ -571,10 +571,24 @@ def compute_and_materialise_indexes(
                     # Exact proportional reconciliation residual distribution so sum(contributions) == total_move
                     contrib_sum = sum(raw_contribs.values())
                     residual = total_move - contrib_sum
+                    contrib_batch = []
                     for g_key, w in raw_weights.items():
                         norm_w = w / total_w
                         adj_contrib = raw_contribs[g_key] + residual * norm_w
-                        conn.execute(
+                        contrib_batch.append(
+                            (
+                                headline_sid,
+                                dim_name,
+                                g_key,
+                                p_curr,
+                                round(norm_w, 6),
+                                round(subs[g_key][p_prev], 4),
+                                round(subs[g_key][p_curr], 4),
+                                round(adj_contrib, 4),
+                            )
+                        )
+                    if contrib_batch:
+                        conn.executemany(
                             """
                             INSERT INTO index_contribution (
                                 series_id, parent_level, parent_entity_id,
@@ -587,16 +601,7 @@ def compute_and_materialise_indexes(
                                 component_index_curr = excluded.component_index_curr,
                                 contribution = excluded.contribution
                             """,
-                            (
-                                headline_sid,
-                                dim_name,
-                                g_key,
-                                p_curr,
-                                round(norm_w, 6),
-                                round(subs[g_key][p_prev], 4),
-                                round(subs[g_key][p_curr], 4),
-                                round(adj_contrib, 4),
-                            ),
+                            contrib_batch,
                         )
 
             # Deterministic SHA-256 table digests (compatible with both SQLite and PostgreSQL)

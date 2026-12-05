@@ -186,22 +186,22 @@ def populate_sampling_frame(
 ) -> int:
     """Persist sampled routes and active frame_membership entries into the database."""
     with conn:
-        for r in sampled_routes:
-            conn.execute(
-                """
-                INSERT INTO route (
-                    route_id, origin, destination, stratum,
-                    size_measure, inclusion_prob, ht_weight, weight_provenance
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(route_id) DO UPDATE SET
-                    origin = excluded.origin,
-                    destination = excluded.destination,
-                    stratum = excluded.stratum,
-                    size_measure = excluded.size_measure,
-                    inclusion_prob = excluded.inclusion_prob,
-                    ht_weight = excluded.ht_weight,
-                    weight_provenance = excluded.weight_provenance
-                """,
+        conn.executemany(
+            """
+            INSERT INTO route (
+                route_id, origin, destination, stratum,
+                size_measure, inclusion_prob, ht_weight, weight_provenance
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(route_id) DO UPDATE SET
+                origin = excluded.origin,
+                destination = excluded.destination,
+                stratum = excluded.stratum,
+                size_measure = excluded.size_measure,
+                inclusion_prob = excluded.inclusion_prob,
+                ht_weight = excluded.ht_weight,
+                weight_provenance = excluded.weight_provenance
+            """,
+            [
                 (
                     r.route_id,
                     r.origin,
@@ -211,21 +211,25 @@ def populate_sampling_frame(
                     r.inclusion_prob,
                     r.ht_weight,
                     r.weight_provenance,
-                ),
-            )
-            existing = conn.execute(
-                """
-                SELECT id FROM frame_membership
-                WHERE route_id = ? AND valid_from = ? AND valid_to IS NULL
-                """,
-                (r.route_id, valid_from),
-            ).fetchone()
-            if existing is None:
-                conn.execute(
-                    """
-                    INSERT INTO frame_membership (route_id, valid_from, valid_to)
-                    VALUES (?, ?, NULL)
-                    """,
-                    (r.route_id, valid_from),
                 )
+                for r in sampled_routes
+            ],
+        )
+        existing_routes = {
+            str(row["route_id"])
+            for row in conn.execute(
+                "SELECT route_id FROM frame_membership WHERE valid_from = ? AND valid_to IS NULL",
+                (valid_from,),
+            ).fetchall()
+        }
+        missing_fm = [
+            (r.route_id, valid_from)
+            for r in sampled_routes
+            if r.route_id not in existing_routes
+        ]
+        if missing_fm:
+            conn.executemany(
+                "INSERT INTO frame_membership (route_id, valid_from, valid_to) VALUES (?, ?, NULL)",
+                missing_fm,
+            )
     return len(sampled_routes)

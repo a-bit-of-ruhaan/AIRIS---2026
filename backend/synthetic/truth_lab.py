@@ -6,7 +6,7 @@ import json
 import math
 import sqlite3
 from datetime import date, datetime, timedelta, timezone
-from typing import Literal
+from typing import Any, Literal
 
 import numpy as np
 
@@ -278,6 +278,7 @@ def run_synthetic_truth_lab(
                         1 if m["recovered_truth"] else 0,
                     ),
                 )
+            idx_batch: list[tuple[Any, ...]] = []
             for d_i, p_id in enumerate(period_ids):
                 day_label = f"D{d_i + 1:02d}"
                 for est_key, val in (
@@ -288,23 +289,7 @@ def run_synthetic_truth_lab(
                 ):
                     if val is None:
                         continue
-                    conn.execute(
-                        """
-                        INSERT INTO index_value (
-                            index_id, series_id, series_type, estimator, splice_method,
-                            price_concept, level, entity_id, period_id, value,
-                            matched_obs, contributing_cells, thin_cell_share,
-                            spliced_share, surrogate_share, dispersion,
-                            ci_lower, ci_upper, contributing_sources_json,
-                            coverage_grade, grade_reason, status, updated_at
-                        ) VALUES (?, ?, 'A', ?, 'mean_splice', 'all_inclusive', 'synthetic_scenario', ?, ?, ?,
-                                  0, 0, 0.0, 0.0, 0.0, 0.0, NULL, NULL, '["synthetic_generator"]',
-                                  'A', ?, 'final', ?)
-                        ON CONFLICT(index_id) DO UPDATE SET
-                            value = excluded.value,
-                            grade_reason = excluded.grade_reason,
-                            updated_at = excluded.updated_at
-                        """,
+                    idx_batch.append(
                         (
                             f"synth_{scenario}_{est_key}_{day_label}",
                             f"SYNTH_{scenario}_{est_key}",
@@ -314,8 +299,28 @@ def run_synthetic_truth_lab(
                             val,
                             f"Synthetic scenario {scenario} day {day_label}",
                             ts,
-                        ),
+                        )
                     )
+            if idx_batch:
+                conn.executemany(
+                    """
+                    INSERT INTO index_value (
+                        index_id, series_id, series_type, estimator, splice_method,
+                        price_concept, level, entity_id, period_id, value,
+                        matched_obs, contributing_cells, thin_cell_share,
+                        spliced_share, surrogate_share, dispersion,
+                        ci_lower, ci_upper, contributing_sources_json,
+                        coverage_grade, grade_reason, status, updated_at
+                    ) VALUES (?, ?, 'A', ?, 'mean_splice', 'all_inclusive', 'synthetic_scenario', ?, ?, ?,
+                              0, 0, 0.0, 0.0, 0.0, 0.0, NULL, NULL, '["synthetic_generator"]',
+                              'A', ?, 'final', ?)
+                    ON CONFLICT(index_id) DO UPDATE SET
+                        value = excluded.value,
+                        grade_reason = excluded.grade_reason,
+                        updated_at = excluded.updated_at
+                    """,
+                    idx_batch,
+                )
 
         results.append(
             {
