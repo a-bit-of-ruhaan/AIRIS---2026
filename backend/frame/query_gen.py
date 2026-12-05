@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-import sqlite3
 from dataclasses import dataclass
 from datetime import date
-from typing import Sequence
+from typing import Any, Sequence
 
+from db.connection import DatabaseConnection
 from frame.horizons import FIXED_HORIZONS, compute_departure_date
 
 
@@ -24,7 +24,7 @@ class QuerySpec:
     source: str
 
 
-def get_active_routes(conn: sqlite3.Connection, as_of: date) -> list[sqlite3.Row]:
+def get_active_routes(conn: DatabaseConnection, as_of: date) -> list[Any]:
     """Return routes active in frame_membership on the given date, ordered by route_id."""
     as_of_iso = as_of.isoformat()
     rows = conn.execute(
@@ -50,7 +50,7 @@ def get_active_routes(conn: sqlite3.Connection, as_of: date) -> list[sqlite3.Row
 
 
 def generate_query_specs(
-    conn: sqlite3.Connection,
+    conn: DatabaseConnection,
     collection_date: date,
     sources: Sequence[str],
     horizons: Sequence[int] = FIXED_HORIZONS,

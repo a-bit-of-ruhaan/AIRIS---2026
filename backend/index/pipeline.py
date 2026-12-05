@@ -335,7 +335,7 @@ def compute_and_materialise_indexes(
                 ) -> None:
                     conn.execute(
                         """
-                        INSERT OR REPLACE INTO index_value (
+                        INSERT INTO index_value (
                             index_id, series_id, series_type, estimator, splice_method,
                             price_concept, level, entity_id, period_id, value,
                             matched_obs, contributing_cells, thin_cell_share,
@@ -343,6 +343,21 @@ def compute_and_materialise_indexes(
                             ci_lower, ci_upper, contributing_sources_json,
                             coverage_grade, grade_reason, status, updated_at
                         ) VALUES (?, ?, ?, ?, ?, ?, 'national', 'IN', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        ON CONFLICT(index_id) DO UPDATE SET
+                            value = excluded.value,
+                            matched_obs = excluded.matched_obs,
+                            contributing_cells = excluded.contributing_cells,
+                            thin_cell_share = excluded.thin_cell_share,
+                            spliced_share = excluded.spliced_share,
+                            surrogate_share = excluded.surrogate_share,
+                            dispersion = excluded.dispersion,
+                            ci_lower = excluded.ci_lower,
+                            ci_upper = excluded.ci_upper,
+                            contributing_sources_json = excluded.contributing_sources_json,
+                            coverage_grade = excluded.coverage_grade,
+                            grade_reason = excluded.grade_reason,
+                            status = excluded.status,
+                            updated_at = excluded.updated_at
                         """,
                         (
                             index_id,
@@ -418,10 +433,17 @@ def compute_and_materialise_indexes(
                         flagged = 1 if abs_diff > DIVERGENCE_TOLERANCE else 0
                         conn.execute(
                             """
-                            INSERT OR REPLACE INTO estimator_divergence (
+                            INSERT INTO estimator_divergence (
                                 level, entity_id, period_id, geks_value, tpd_value,
                                 abs_diff, rel_diff, tolerance, flagged
                             ) VALUES ('national', 'IN', ?, ?, ?, ?, ?, ?, ?)
+                            ON CONFLICT(level, entity_id, period_id) DO UPDATE SET
+                                geks_value = excluded.geks_value,
+                                tpd_value = excluded.tpd_value,
+                                abs_diff = excluded.abs_diff,
+                                rel_diff = excluded.rel_diff,
+                                tolerance = excluded.tolerance,
+                                flagged = excluded.flagged
                             """,
                             (
                                 p_id,
@@ -487,10 +509,14 @@ def compute_and_materialise_indexes(
                         comp_eff = naive_log - matched_log
                         conn.execute(
                             """
-                            INSERT OR REPLACE INTO index_decomposition (
+                            INSERT INTO index_decomposition (
                                 series_id, level, entity_id, period_id,
                                 naive_log_rel, matched_log_rel, composition_effect
                             ) VALUES (?, 'national', 'IN', ?, ?, ?, ?)
+                            ON CONFLICT(series_id, level, entity_id, period_id) DO UPDATE SET
+                                naive_log_rel = excluded.naive_log_rel,
+                                matched_log_rel = excluded.matched_log_rel,
+                                composition_effect = excluded.composition_effect
                             """,
                             (
                                 headline_sid,
@@ -550,11 +576,16 @@ def compute_and_materialise_indexes(
                         adj_contrib = raw_contribs[g_key] + residual * norm_w
                         conn.execute(
                             """
-                            INSERT OR REPLACE INTO index_contribution (
+                            INSERT INTO index_contribution (
                                 series_id, parent_level, parent_entity_id,
                                 component_type, component_id, period_id,
                                 weight, component_index_prev, component_index_curr, contribution
                             ) VALUES (?, 'national', 'IN', ?, ?, ?, ?, ?, ?, ?)
+                            ON CONFLICT(series_id, parent_level, parent_entity_id, component_type, component_id, period_id) DO UPDATE SET
+                                weight = excluded.weight,
+                                component_index_prev = excluded.component_index_prev,
+                                component_index_curr = excluded.component_index_curr,
+                                contribution = excluded.contribution
                             """,
                             (
                                 headline_sid,
@@ -568,9 +599,15 @@ def compute_and_materialise_indexes(
                             ),
                         )
 
-            # Deterministic SHA-256 table digests
-            for tbl in ("cell_price", "index_value", "index_contribution", "index_decomposition"):
-                rows = conn.execute(f"SELECT * FROM {tbl} ORDER BY rowid ASC").fetchall()
+            # Deterministic SHA-256 table digests (compatible with both SQLite and PostgreSQL)
+            digest_orders = {
+                "cell_price": "period_id ASC, series_type ASC, price_concept ASC, cell_id ASC",
+                "index_value": "index_id ASC",
+                "index_contribution": "id ASC",
+                "index_decomposition": "id ASC",
+            }
+            for tbl, order_clause in digest_orders.items():
+                rows = conn.execute(f"SELECT * FROM {tbl} ORDER BY {order_clause}").fetchall()
                 payload = json.dumps([dict(r) for r in rows], sort_keys=True)
                 digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
                 conn.execute(

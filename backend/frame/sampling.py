@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import json
 import random
-import sqlite3
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal, Sequence
+
+from db.connection import DatabaseConnection
 
 Stratum = Literal["metro_trunk", "metro_tier2", "thin_regional"]
 WeightProvenance = Literal["DGCA", "illustrative"]
@@ -179,19 +180,27 @@ def sample_stratified_pps(
 
 
 def populate_sampling_frame(
-    conn: sqlite3.Connection,
+    conn: DatabaseConnection,
     sampled_routes: Sequence[SampledRoute],
     valid_from: str = "2026-01-01",
 ) -> int:
-    """Persist sampled routes and active frame_membership entries into SQLite."""
+    """Persist sampled routes and active frame_membership entries into the database."""
     with conn:
         for r in sampled_routes:
             conn.execute(
                 """
-                INSERT OR REPLACE INTO route (
+                INSERT INTO route (
                     route_id, origin, destination, stratum,
                     size_measure, inclusion_prob, ht_weight, weight_provenance
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(route_id) DO UPDATE SET
+                    origin = excluded.origin,
+                    destination = excluded.destination,
+                    stratum = excluded.stratum,
+                    size_measure = excluded.size_measure,
+                    inclusion_prob = excluded.inclusion_prob,
+                    ht_weight = excluded.ht_weight,
+                    weight_provenance = excluded.weight_provenance
                 """,
                 (
                     r.route_id,
