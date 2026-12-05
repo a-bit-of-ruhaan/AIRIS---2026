@@ -1,0 +1,402 @@
+[
+  {
+    "route_id": "DEL-BOM",
+    "origin": "DEL",
+    "destination": "BOM",
+    "stratum": "metro_trunk",
+    "size_measure": 6400.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "BOM-DEL",
+    "origin": "BOM",
+    "destination": "DEL",
+    "stratum": "metro_trunk",
+    "size_measure": 6300.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "DEL-BLR",
+    "origin": "DEL",
+    "destination": "BLR",
+    "stratum": "metro_trunk",
+    "size_measure": 4600.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "BLR-DEL",
+    "origin": "BLR",
+    "destination": "DEL",
+    "stratum": "metro_trunk",
+    "size_measure": 4500.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "BOM-BLR",
+    "origin": "BOM",
+    "destination": "BLR",
+    "stratum": "metro_trunk",
+    "size_measure": 4100.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "DEL-MAA",
+    "origin": "DEL",
+    "destination": "MAA",
+    "stratum": "metro_trunk",
+    "size_measure": 3300.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "DEL-HYD",
+    "origin": "DEL",
+    "destination": "HYD",
+    "stratum": "metro_trunk",
+    "size_measure": 3600.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "DEL-CCU",
+    "origin": "DEL",
+    "destination": "CCU",
+    "stratum": "metro_trunk",
+    "size_measure": 3400.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "BOM-HYD",
+    "origin": "BOM",
+    "destination": "HYD",
+    "stratum": "metro_trunk",
+    "size_measure": 3100.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "BOM-MAA",
+    "origin": "BOM",
+    "destination": "MAA",
+    "stratum": "metro_trunk",
+    "size_measure": 3000.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "BOM-CCU",
+    "origin": "BOM",
+    "destination": "CCU",
+    "stratum": "metro_trunk",
+    "size_measure": 2700.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "BLR-HYD",
+    "origin": "BLR",
+    "destination": "HYD",
+    "stratum": "metro_trunk",
+    "size_measure": 2900.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "BLR-MAA",
+    "origin": "BLR",
+    "destination": "MAA",
+    "stratum": "metro_trunk",
+    "size_measure": 2200.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "MAA-CCU",
+    "origin": "MAA",
+    "destination": "CCU",
+    "stratum": "metro_trunk",
+    "size_measure": 2100.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "DEL-PNQ",
+    "origin": "DEL",
+    "destination": "PNQ",
+    "stratum": "metro_tier2",
+    "size_measure": 2400.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "BOM-AMD",
+    "origin": "BOM",
+    "destination": "AMD",
+    "stratum": "metro_tier2",
+    "size_measure": 2100.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "BLR-COK",
+    "origin": "BLR",
+    "destination": "COK",
+    "stratum": "metro_tier2",
+    "size_measure": 1950.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "DEL-LKO",
+    "origin": "DEL",
+    "destination": "LKO",
+    "stratum": "metro_tier2",
+    "size_measure": 1850.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "DEL-JAI",
+    "origin": "DEL",
+    "destination": "JAI",
+    "stratum": "metro_tier2",
+    "size_measure": 1500.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "DEL-PAT",
+    "origin": "DEL",
+    "destination": "PAT",
+    "stratum": "metro_tier2",
+    "size_measure": 1750.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "DEL-GAU",
+    "origin": "DEL",
+    "destination": "GAU",
+    "stratum": "metro_tier2",
+    "size_measure": 1650.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "BOM-GOI",
+    "origin": "BOM",
+    "destination": "GOI",
+    "stratum": "metro_tier2",
+    "size_measure": 2250.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "BLR-GOI",
+    "origin": "BLR",
+    "destination": "GOI",
+    "stratum": "metro_tier2",
+    "size_measure": 1400.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "HYD-VTZ",
+    "origin": "HYD",
+    "destination": "VTZ",
+    "stratum": "metro_tier2",
+    "size_measure": 1350.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "MAA-CJB",
+    "origin": "MAA",
+    "destination": "CJB",
+    "stratum": "metro_tier2",
+    "size_measure": 1250.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "CCU-IXB",
+    "origin": "CCU",
+    "destination": "IXB",
+    "stratum": "metro_tier2",
+    "size_measure": 1300.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "DEL-IXC",
+    "origin": "DEL",
+    "destination": "IXC",
+    "stratum": "metro_tier2",
+    "size_measure": 1200.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "DEL-SXR",
+    "origin": "DEL",
+    "destination": "SXR",
+    "stratum": "metro_tier2",
+    "size_measure": 1550.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "BOM-IDR",
+    "origin": "BOM",
+    "destination": "IDR",
+    "stratum": "metro_tier2",
+    "size_measure": 1150.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "DEL-VNS",
+    "origin": "DEL",
+    "destination": "VNS",
+    "stratum": "metro_tier2",
+    "size_measure": 1100.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "BLR-TRV",
+    "origin": "BLR",
+    "destination": "TRV",
+    "stratum": "metro_tier2",
+    "size_measure": 1050.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "PNQ-NAG",
+    "origin": "PNQ",
+    "destination": "NAG",
+    "stratum": "metro_tier2",
+    "size_measure": 950.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "AMD-GOI",
+    "origin": "AMD",
+    "destination": "GOI",
+    "stratum": "metro_tier2",
+    "size_measure": 980.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "CCU-BBI",
+    "origin": "CCU",
+    "destination": "BBI",
+    "stratum": "metro_tier2",
+    "size_measure": 1020.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "GAU-IMF",
+    "origin": "GAU",
+    "destination": "IMF",
+    "stratum": "thin_regional",
+    "size_measure": 420.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "GAU-DIB",
+    "origin": "GAU",
+    "destination": "DIB",
+    "stratum": "thin_regional",
+    "size_measure": 310.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "CCU-IXZ",
+    "origin": "CCU",
+    "destination": "IXZ",
+    "stratum": "thin_regional",
+    "size_measure": 460.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "MAA-IXZ",
+    "origin": "MAA",
+    "destination": "IXZ",
+    "stratum": "thin_regional",
+    "size_measure": 440.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "BOM-UDR",
+    "origin": "BOM",
+    "destination": "UDR",
+    "stratum": "thin_regional",
+    "size_measure": 510.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "DEL-JDH",
+    "origin": "DEL",
+    "destination": "JDH",
+    "stratum": "thin_regional",
+    "size_measure": 490.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "BLR-IXE",
+    "origin": "BLR",
+    "destination": "IXE",
+    "stratum": "thin_regional",
+    "size_measure": 540.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "HYD-TIR",
+    "origin": "HYD",
+    "destination": "TIR",
+    "stratum": "thin_regional",
+    "size_measure": 390.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "MAA-TRZ",
+    "origin": "MAA",
+    "destination": "TRZ",
+    "stratum": "thin_regional",
+    "size_measure": 410.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "DEL-HJR",
+    "origin": "DEL",
+    "destination": "HJR",
+    "stratum": "thin_regional",
+    "size_measure": 260.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "CCU-IXA",
+    "origin": "CCU",
+    "destination": "IXA",
+    "stratum": "thin_regional",
+    "size_measure": 520.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "PAT-IXR",
+    "origin": "PAT",
+    "destination": "IXR",
+    "stratum": "thin_regional",
+    "size_measure": 280.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "BOM-BDQ",
+    "origin": "BOM",
+    "destination": "BDQ",
+    "stratum": "thin_regional",
+    "size_measure": 480.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "DEL-ATQ",
+    "origin": "DEL",
+    "destination": "ATQ",
+    "stratum": "thin_regional",
+    "size_measure": 560.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "BLR-CCJ",
+    "origin": "BLR",
+    "destination": "CCJ",
+    "stratum": "thin_regional",
+    "size_measure": 450.0,
+    "weight_provenance": "illustrative"
+  },
+  {
+    "route_id": "MAA-IXM",
+    "origin": "MAA",
+    "destination": "IXM",
+    "stratum": "thin_regional",
+    "size_measure": 430.0,
+    "weight_provenance": "illustrative"
+  }
+]
