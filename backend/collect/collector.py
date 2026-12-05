@@ -110,7 +110,7 @@ def record_collection_run(
 
 
 def record_source_status(
-    conn: sqlite3.Connection,
+    conn: Any,
     *,
     status_date: str,
     source: str,
@@ -120,8 +120,11 @@ def record_source_status(
     """Persist daily source health status ('working', 'blocked', 'degraded')."""
     conn.execute(
         """
-        INSERT OR REPLACE INTO source_status (status_date, source, status, details)
+        INSERT INTO source_status (status_date, source, status, details)
         VALUES (?, ?, ?, ?)
+        ON CONFLICT(status_date, source) DO UPDATE SET
+            status = excluded.status,
+            details = excluded.details
         """,
         (status_date, source, status, details),
     )
