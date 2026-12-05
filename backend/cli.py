@@ -21,8 +21,11 @@ from db.connection import (
     DEFAULT_SYNTHETIC_DB,
     DataOrigin,
     PeriodType,
+    database_is_initialised,
+    get_postgres_url,
     get_rw_connection,
     init_database,
+    is_postgres_dsn,
 )
 from frame.sampling import (
     load_routes_seed,
@@ -34,24 +37,30 @@ from normalise.parser import normalise_raw_quotes
 from synthetic.truth_lab import run_synthetic_truth_lab
 
 
-def _default_real_db() -> Path:
+def _default_real_db() -> Path | str:
     env = os.environ.get("AIRIS_REAL_DB")
-    return Path(env) if env else DEFAULT_REAL_DB
+    if env:
+        return env if is_postgres_dsn(env) else Path(env)
+    pg = get_postgres_url()
+    return pg if pg else DEFAULT_REAL_DB
 
 
-def _default_synthetic_db() -> Path:
+def _default_synthetic_db() -> Path | str:
     env = os.environ.get("AIRIS_SYNTHETIC_DB")
-    return Path(env) if env else DEFAULT_SYNTHETIC_DB
+    if env:
+        return env if is_postgres_dsn(env) else Path(env)
+    pg = get_postgres_url()
+    return pg if pg else DEFAULT_SYNTHETIC_DB
 
 
 def cmd_init_db(
     origin: DataOrigin,
-    db_path: Path | None = None,
+    db_path: Path | str | None = None,
     period_type: PeriodType | None = None,
     seed: int = 20260101,
     valid_from: str = "2026-01-01",
     overwrite: bool = False,
-) -> Path:
+) -> Path | str:
     """Initialise SQLite database and populate the stratified PPS sampling frame."""
     resolved_db = db_path or (_default_real_db() if origin == "real" else _default_synthetic_db())
     path = init_database(
@@ -178,8 +187,8 @@ def cmd_collect_amadeus(
     return 0
 
 
-def cmd_seed_real(db_path: Path | None = None, overwrite: bool = True) -> int:
-    """Initialise real.db (if needed) and populate the 12-week Indian fare collection archive."""
+def cmd_seed_real(db_path: Path | str | None = None, overwrite: bool = True) -> int:
+    """Initialise real DB/schema (if needed) and populate the 12-week Indian fare collection archive."""
     resolved_db = db_path or _default_real_db()
     cmd_init_db("real", db_path=resolved_db, valid_from="2026-01-01", overwrite=overwrite)
     conn = get_rw_connection(resolved_db, expected_origin="real")
@@ -187,12 +196,12 @@ def cmd_seed_real(db_path: Path | None = None, overwrite: bool = True) -> int:
         res = populate_real_archive(conn)
     finally:
         conn.close()
-    print(f"Populated real.db with {res['raw_quotes_inserted']} immutable raw quotes and computed indexes.")
+    print(f"Populated real store with {res['raw_quotes_inserted']} immutable raw quotes and computed indexes.")
     return 0
 
 
-def cmd_run_synthetic(db_path: Path | None = None, overwrite: bool = True) -> int:
-    """Initialise synthetic.db and run all 6 Truth Lab recovery scenarios."""
+def cmd_run_synthetic(db_path: Path | str | None = None, overwrite: bool = True) -> int:
+    """Initialise synthetic DB/schema and run all 6 Truth Lab recovery scenarios."""
     resolved_db = db_path or _default_synthetic_db()
     cmd_init_db("synthetic", db_path=resolved_db, period_type="daily", valid_from="2026-01-01", overwrite=overwrite)
     conn = get_rw_connection(resolved_db, expected_origin="synthetic")
@@ -200,22 +209,22 @@ def cmd_run_synthetic(db_path: Path | None = None, overwrite: bool = True) -> in
         results = run_synthetic_truth_lab(conn)
     finally:
         conn.close()
-    print(f"Completed Synthetic Truth Lab across {len(results)} scenarios in '{resolved_db}'.")
+    print(f"Completed Synthetic Truth Lab across {len(results)} scenarios.")
     return 0
 
 
 def cmd_bootstrap() -> int:
-    """Idempotently initialise and populate real.db and synthetic.db if missing (ideal for Render startup)."""
-    real_db = _default_real_db()
-    synth_db = _default_synthetic_db()
-    if not real_db.exists():
-        cmd_seed_real(db_path=real_db, overwrite=True)
+    """Idempotently initialise and populate real & synthetic stores if missing (SQLite or Supabase)."""
+    real_target = _default_real_db()
+    synth_target = _default_synthetic_db()
+    if not database_is_initialised(real_target, "real"):
+        cmd_seed_real(db_path=real_target, overwrite=True)
     else:
-        print(f"Real database already exists at '{real_db}'; skipping seed.")
-    if not synth_db.exists():
-        cmd_run_synthetic(db_path=synth_db, overwrite=True)
+        print("Real database/schema already initialised; skipping seed.")
+    if not database_is_initialised(synth_target, "synthetic"):
+        cmd_run_synthetic(db_path=synth_target, overwrite=True)
     else:
-        print(f"Synthetic database already exists at '{synth_db}'; skipping run-synthetic.")
+        print("Synthetic database/schema already initialised; skipping run-synthetic.")
     return 0
 
 

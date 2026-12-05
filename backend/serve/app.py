@@ -21,8 +21,13 @@ from db.connection import (
     DEFAULT_REAL_DB,
     DEFAULT_SYNTHETIC_DB,
     PROJECT_ROOT,
+    DataOriginError,
+    DatabaseConnection,
+    database_is_initialised,
     get_period_type,
+    get_postgres_url,
     get_ro_connection,
+    is_postgres_dsn,
     validate_data_origin,
 )
 from frame.horizons import HEADLINE_HORIZON
@@ -37,14 +42,38 @@ from index.estimators import (
 DEFAULT_DIST_DIR = PROJECT_ROOT.parent / "frontend" / "dist"
 
 
-def _real_db_path() -> Path:
+def _load_dotenv_if_present() -> None:
+    env_path = PROJECT_ROOT / ".env"
+    if not env_path.is_file():
+        return
+    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        k = k.strip()
+        v = v.strip().strip('"').strip("'")
+        if k:
+            os.environ.setdefault(k, v)
+
+
+_load_dotenv_if_present()
+
+
+def _real_db_target() -> Path | str:
     env = os.environ.get("AIRIS_REAL_DB")
-    return Path(env) if env else DEFAULT_REAL_DB
+    if env:
+        return env if is_postgres_dsn(env) else Path(env)
+    pg = get_postgres_url()
+    return pg if pg else DEFAULT_REAL_DB
 
 
-def _synthetic_db_path() -> Path:
+def _synthetic_db_target() -> Path | str:
     env = os.environ.get("AIRIS_SYNTHETIC_DB")
-    return Path(env) if env else DEFAULT_SYNTHETIC_DB
+    if env:
+        return env if is_postgres_dsn(env) else Path(env)
+    pg = get_postgres_url()
+    return pg if pg else DEFAULT_SYNTHETIC_DB
 
 
 def _dist_dir() -> Path:
@@ -53,7 +82,7 @@ def _dist_dir() -> Path:
 
 
 def _build_methodology(
-    conn: sqlite3.Connection,
+    conn: DatabaseConnection,
     *,
     data_origin: Literal["real", "synthetic"],
     formula: str,
@@ -88,24 +117,36 @@ def _build_methodology(
     }
 
 
-def _open_real_ro() -> sqlite3.Connection:
-    path = _real_db_path()
-    if not path.exists():
+def _open_real_ro() -> DatabaseConnection:
+    target = _real_db_target()
+    if isinstance(target, Path) and not target.exists():
         raise HTTPException(
             status_code=503,
-            detail=f"Real database not initialised at {path}. Run `python cli.py init-db --origin real` and populate collection data.",
+            detail=f"Real database not initialised at {target}. Run `python cli.py bootstrap`.",
         )
-    return get_ro_connection(path, expected_origin="real")
-
-
-def _open_synthetic_ro() -> sqlite3.Connection:
-    path = _synthetic_db_path()
-    if not path.exists():
+    try:
+        return get_ro_connection(target, expected_origin="real")
+    except (DataOriginError, FileNotFoundError, Exception) as exc:
         raise HTTPException(
             status_code=503,
-            detail=f"Synthetic database not initialised at {path}. Run `python cli.py run-synthetic`.",
+            detail=f"Real database unavailable ({exc}). Run `python cli.py bootstrap`.",
+        ) from exc
+
+
+def _open_synthetic_ro() -> DatabaseConnection:
+    target = _synthetic_db_target()
+    if isinstance(target, Path) and not target.exists():
+        raise HTTPException(
+            status_code=503,
+            detail=f"Synthetic database not initialised at {target}. Run `python cli.py bootstrap`.",
         )
-    return get_ro_connection(path, expected_origin="synthetic")
+    try:
+        return get_ro_connection(target, expected_origin="synthetic")
+    except (DataOriginError, FileNotFoundError, Exception) as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=f"Synthetic database unavailable ({exc}). Run `python cli.py bootstrap`.",
+        ) from exc
 
 
 def _enumerate_weekly_gaps(periods: list[str]) -> list[str]:
@@ -146,12 +187,13 @@ def create_app() -> FastAPI:
 
     @app.get("/health")
     def health() -> dict[str, Any]:
-        real_path = _real_db_path()
-        synth_path = _synthetic_db_path()
+        real_target = _real_db_target()
+        synth_target = _synthetic_db_target()
         return {
             "status": "ok",
-            "real_db_exists": real_path.exists(),
-            "synthetic_db_exists": synth_path.exists(),
+            "db_backend": "postgres" if is_postgres_dsn(real_target) else "sqlite",
+            "real_db_exists": database_is_initialised(real_target, "real"),
+            "synthetic_db_exists": database_is_initialised(synth_target, "synthetic"),
             "ui_dist_exists": (_dist_dir() / "index.html").exists(),
         }
 
@@ -1094,9 +1136,15 @@ def create_app() -> FastAPI:
                     }
                 )
 
+            synth_target = _synthetic_db_target()
+            safe_db_label = (
+                "supabase:airis_synthetic"
+                if is_postgres_dsn(synth_target)
+                else str(synth_target)
+            )
             return {
                 "data_origin": "synthetic",
-                "db_path": str(_synthetic_db_path()),
+                "db_path": safe_db_label,
                 "scenarios": scenarios_out,
                 "methodology": _build_methodology(
                     conn,

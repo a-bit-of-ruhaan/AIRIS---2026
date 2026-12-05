@@ -290,7 +290,7 @@ def run_synthetic_truth_lab(
                         continue
                     conn.execute(
                         """
-                        INSERT OR REPLACE INTO index_value (
+                        INSERT INTO index_value (
                             index_id, series_id, series_type, estimator, splice_method,
                             price_concept, level, entity_id, period_id, value,
                             matched_obs, contributing_cells, thin_cell_share,
@@ -300,10 +300,14 @@ def run_synthetic_truth_lab(
                         ) VALUES (?, ?, 'A', ?, 'mean_splice', 'all_inclusive', 'synthetic_scenario', ?, ?, ?,
                                   0, 0, 0.0, 0.0, 0.0, 0.0, NULL, NULL, '["synthetic_generator"]',
                                   'A', ?, 'final', ?)
+                        ON CONFLICT(index_id) DO UPDATE SET
+                            value = excluded.value,
+                            grade_reason = excluded.grade_reason,
+                            updated_at = excluded.updated_at
                         """,
                         (
                             f"synth_{scenario}_{est_key}_{day_label}",
-                            f"SYNTH_{scenario}",
+                            f"SYNTH_{scenario}_{est_key}",
                             est_key,
                             scenario,
                             day_label,
