@@ -356,7 +356,7 @@ def get_ro_connection(
 
 
 def database_is_initialised(db_path: Path | str | None, origin: DataOrigin) -> bool:
-    """Check whether the target SQLite file or Postgres schema already contains initialised meta + routes."""
+    """Check whether the target SQLite file or Postgres schema already contains a complete dataset."""
     target = _resolve_target(db_path, origin)
     if is_postgres_dsn(target):
         schema = POSTGRES_SCHEMAS[origin]
@@ -369,7 +369,19 @@ def database_is_initialised(db_path: Path | str | None, origin: DataOrigin) -> b
             if val != origin:
                 return False
             row = conn.execute("SELECT COUNT(*) AS cnt FROM index_value").fetchone()
-            return bool(row is not None and int(row[0]) > 0)
+            if row is None or int(row[0]) <= 0:
+                return False
+            if origin == "real":
+                # Guard against partial/interrupted seeds where many runs exist but < 2 index periods materialised
+                runs_row = conn.execute("SELECT COUNT(*) AS cnt FROM collection_run WHERE status = 'ok'").fetchone()
+                periods_row = conn.execute(
+                    "SELECT COUNT(DISTINCT period_id) AS cnt FROM index_value WHERE estimator = 'geks_jevons' AND series_type = 'A'"
+                ).fetchone()
+                ok_runs = int(runs_row[0]) if runs_row is not None else 0
+                periods = int(periods_row[0]) if periods_row is not None else 0
+                if ok_runs >= 5 and periods < 2:
+                    return False
+            return True
         except Exception:
             return False
         finally:
