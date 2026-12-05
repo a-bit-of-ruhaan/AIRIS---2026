@@ -1,0 +1,146 @@
+{
+  "runs": [
+    {
+      "run_id": "run_2026W48_dir_01",
+      "source": "airline_direct_api",
+      "started_at": "2026-12-01T06:00:00Z",
+      "ended_at": "2026-12-01T06:28:11Z",
+      "queries_sent": 420,
+      "quotes_captured": 412,
+      "expected_min": 350,
+      "expected_max": 460,
+      "status": "ok",
+      "canary_result": "PASS (412 within [350, 460])",
+      "error_message": null
+    },
+    {
+      "run_id": "run_2026W48_ota_01",
+      "source": "ota_meta_a",
+      "started_at": "2026-12-01T07:00:00Z",
+      "ended_at": "2026-12-01T07:31:20Z",
+      "queries_sent": 360,
+      "quotes_captured": 344,
+      "expected_min": 300,
+      "expected_max": 380,
+      "status": "ok",
+      "canary_result": "PASS (344 within [300, 380])",
+      "error_message": null
+    },
+    {
+      "run_id": "run_2026W48_ota_b_01",
+      "source": "ota_meta_b",
+      "started_at": "2026-12-01T07:45:00Z",
+      "ended_at": "2026-12-01T07:48:19Z",
+      "queries_sent": 24,
+      "quotes_captured": 0,
+      "expected_min": 250,
+      "expected_max": 340,
+      "status": "blocked",
+      "canary_result": "FAIL (0 quotes; HTTP 403 anti-bot challenge)",
+      "error_message": "Upstream returned HTTP 403 challenge; collection halted cleanly after circuit-breaker threshold."
+    },
+    {
+      "run_id": "run_2026W47_dir_01",
+      "source": "airline_direct_api",
+      "started_at": "2026-11-24T06:00:00Z",
+      "ended_at": "2026-11-24T06:26:49Z",
+      "queries_sent": 420,
+      "quotes_captured": 415,
+      "expected_min": 350,
+      "expected_max": 460,
+      "status": "ok",
+      "canary_result": "PASS (415 within [350, 460])",
+      "error_message": null
+    },
+    {
+      "run_id": "run_2026W41_ota_01",
+      "source": "ota_meta_a",
+      "started_at": "2026-10-15T07:00:00Z",
+      "ended_at": "2026-10-15T07:14:05Z",
+      "queries_sent": 360,
+      "quotes_captured": 42,
+      "expected_min": 320,
+      "expected_max": 380,
+      "status": "degraded",
+      "canary_result": "FAIL (42 < expected_min 320) — EXCLUDED",
+      "error_message": "Schema selector drift dropped Economy fare cards; run quarantined and excluded from 2026-W41 index."
+    }
+  ],
+  "request_logs": [
+    {
+      "log_id": 1001,
+      "run_id": "run_2026W48_dir_01",
+      "host": "api.carrier-sandbox.in",
+      "url_path": "/v2/fares/DEL-BOM?h=21",
+      "robots_allowed": true,
+      "request_succeeded": true,
+      "http_status": 200,
+      "delay_sec": 3.5,
+      "robots_directives": "Allow: /v2/fares/ | Crawl-delay: 3",
+      "host_req_rate": 0.28,
+      "logged_at": "2026-12-01T06:14:22Z"
+    },
+    {
+      "log_id": 1002,
+      "run_id": "run_2026W48_ota_01",
+      "host": "fares.ota-meta-a.in",
+      "url_path": "/search/BLR-DEL?advance=21",
+      "robots_allowed": true,
+      "request_succeeded": true,
+      "http_status": 200,
+      "delay_sec": 4.2,
+      "robots_directives": "User-agent: * | Crawl-delay: 4",
+      "host_req_rate": 0.24,
+      "logged_at": "2026-12-01T07:05:12Z"
+    },
+    {
+      "log_id": 1003,
+      "run_id": "run_2026W48_ota_b_01",
+      "host": "www.ota-meta-b.in",
+      "url_path": "/flights/DEL-BOM",
+      "robots_allowed": true,
+      "request_succeeded": false,
+      "http_status": 403,
+      "delay_sec": 5.0,
+      "robots_directives": "Allow: /flights/ | Disallow: /checkout/",
+      "host_req_rate": 0.2,
+      "logged_at": "2026-12-01T07:45:10Z"
+    },
+    {
+      "log_id": 1004,
+      "run_id": "run_2026W48_ota_b_01",
+      "host": "www.ota-meta-b.in",
+      "url_path": "/flights/BOM-DEL",
+      "robots_allowed": true,
+      "request_succeeded": false,
+      "http_status": 429,
+      "delay_sec": 8.0,
+      "robots_directives": "Allow: /flights/ | Disallow: /checkout/",
+      "host_req_rate": 0.12,
+      "logged_at": "2026-12-01T07:45:23Z"
+    },
+    {
+      "log_id": 1005,
+      "run_id": "run_2026W41_ota_01",
+      "host": "fares.ota-meta-a.in",
+      "url_path": "/search/DEL-BOM?advance=21",
+      "robots_allowed": true,
+      "request_succeeded": true,
+      "http_status": 200,
+      "delay_sec": 4.0,
+      "robots_directives": "User-agent: * | Crawl-delay: 4",
+      "host_req_rate": 0.25,
+      "logged_at": "2026-10-15T07:02:18Z"
+    }
+  ],
+  "methodology": {
+    "formula": "Politeness & Canary Governance: separate robots_allowed (policy) vs request_succeeded (transport), plus strict min/max quote canary gating",
+    "weights": "Not applicable (operational audit log)",
+    "weight_provenance": "illustrative",
+    "data_origin": "real",
+    "proxies_used": ["Per-host rate limiter enforces >= Crawl-delay spacing"],
+    "caveats": [
+      "ota_meta_b permits crawling in robots.txt (robots_allowed = YES) yet returns HTTP 403/429 challenges (request_succeeded = NO); circuit breaker halts without bypassing."
+    ]
+  }
+}

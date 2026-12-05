@@ -1,0 +1,156 @@
+{
+  "data_origin": "synthetic",
+  "db_path": "data/synthetic.db",
+  "scenarios": [
+    {
+      "scenario": "steady_trend",
+      "title": "Steady +0.4%/Day Inflation Trend",
+      "description": "Controlled smooth multiplicative drift across 45 routes with stable fare-bucket availability.",
+      "run_timestamp": "2026-12-04T06:15:00Z",
+      "series": [
+        { "period_id": "D01", "true_index": 100.0, "geks_jevons": 100.0, "tpd": 100.0, "naive_mean": 100.0 },
+        { "period_id": "D02", "true_index": 100.4, "geks_jevons": 100.41, "tpd": 100.39, "naive_mean": 100.48 },
+        { "period_id": "D03", "true_index": 100.8, "geks_jevons": 100.81, "tpd": 100.78, "naive_mean": 100.92 },
+        { "period_id": "D04", "true_index": 101.21, "geks_jevons": 101.22, "tpd": 101.19, "naive_mean": 101.36 },
+        { "period_id": "D05", "true_index": 101.61, "geks_jevons": 101.62, "tpd": 101.58, "naive_mean": 101.85 },
+        { "period_id": "D06", "true_index": 102.02, "geks_jevons": 102.03, "tpd": 101.99, "naive_mean": 102.28 },
+        { "period_id": "D07", "true_index": 102.43, "geks_jevons": 102.44, "tpd": 102.4, "naive_mean": 102.71 },
+        { "period_id": "D08", "true_index": 102.84, "geks_jevons": 102.85, "tpd": 102.8, "naive_mean": 103.16 },
+        { "period_id": "D09", "true_index": 103.25, "geks_jevons": 103.27, "tpd": 103.21, "naive_mean": 103.6 },
+        { "period_id": "D10", "true_index": 103.66, "geks_jevons": 103.68, "tpd": 103.62, "naive_mean": 104.05 }
+      ],
+      "metrics": [
+        { "estimator": "geks_jevons", "label": "GEKS-Jevons (13p Mean Splice)", "mae": 0.013, "rmse": 0.015, "max_abs_error": 0.02, "drift_error": 0.02, "recovered_truth": true },
+        { "estimator": "tpd", "label": "Time Product Dummy (WLS)", "mae": 0.027, "rmse": 0.03, "max_abs_error": 0.04, "drift_error": -0.04, "recovered_truth": true },
+        { "estimator": "naive_mean", "label": "Naive Mean (Not fit for use)", "mae": 0.24, "rmse": 0.27, "max_abs_error": 0.39, "drift_error": 0.39, "recovered_truth": true }
+      ]
+    },
+    {
+      "scenario": "festival_spike",
+      "title": "Diwali Festival Demand Spike & Revert",
+      "description": "Sharp +16% true fare surge over days D05-D07 followed by post-holiday mean reversion.",
+      "run_timestamp": "2026-12-04T06:15:00Z",
+      "series": [
+        { "period_id": "D01", "true_index": 100.0, "geks_jevons": 100.0, "tpd": 100.0, "naive_mean": 100.0 },
+        { "period_id": "D02", "true_index": 100.5, "geks_jevons": 100.52, "tpd": 100.48, "naive_mean": 101.1 },
+        { "period_id": "D03", "true_index": 102.1, "geks_jevons": 102.15, "tpd": 102.04, "naive_mean": 104.2 },
+        { "period_id": "D04", "true_index": 108.4, "geks_jevons": 108.55, "tpd": 108.15, "naive_mean": 115.6 },
+        { "period_id": "D05", "true_index": 116.2, "geks_jevons": 116.45, "tpd": 115.72, "naive_mean": 129.8 },
+        { "period_id": "D06", "true_index": 118.5, "geks_jevons": 118.78, "tpd": 117.95, "naive_mean": 133.4 },
+        { "period_id": "D07", "true_index": 113.0, "geks_jevons": 113.18, "tpd": 112.65, "naive_mean": 123.1 },
+        { "period_id": "D08", "true_index": 104.8, "geks_jevons": 104.9, "tpd": 104.65, "naive_mean": 109.4 },
+        { "period_id": "D09", "true_index": 101.6, "geks_jevons": 101.65, "tpd": 101.54, "naive_mean": 103.5 },
+        { "period_id": "D10", "true_index": 101.2, "geks_jevons": 101.24, "tpd": 101.16, "naive_mean": 102.9 }
+      ],
+      "metrics": [
+        { "estimator": "geks_jevons", "label": "GEKS-Jevons (13p Mean Splice)", "mae": 0.132, "rmse": 0.159, "max_abs_error": 0.28, "drift_error": 0.04, "recovered_truth": true },
+        { "estimator": "tpd", "label": "Time Product Dummy (WLS)", "mae": 0.244, "rmse": 0.309, "max_abs_error": 0.55, "drift_error": -0.04, "recovered_truth": true },
+        { "estimator": "naive_mean", "label": "Naive Mean (Not fit for use)", "mae": 5.95, "rmse": 7.64, "max_abs_error": 14.9, "drift_error": 1.7, "recovered_truth": false }
+      ]
+    },
+    {
+      "scenario": "heavy_mix_shift",
+      "title": "Heavy Bucket Mix-Shift (Zero True Inflation)",
+      "description": "True underlying cell prices stay flat at 100.0 while low-fare L14SAVER buckets sell out on D04-D08.",
+      "run_timestamp": "2026-12-04T06:15:00Z",
+      "series": [
+        { "period_id": "D01", "true_index": 100.0, "geks_jevons": 100.0, "tpd": 100.0, "naive_mean": 100.0 },
+        { "period_id": "D02", "true_index": 100.0, "geks_jevons": 100.04, "tpd": 100.02, "naive_mean": 103.4 },
+        { "period_id": "D03", "true_index": 100.0, "geks_jevons": 100.08, "tpd": 100.05, "naive_mean": 108.9 },
+        { "period_id": "D04", "true_index": 100.0, "geks_jevons": 100.12, "tpd": 100.08, "naive_mean": 116.8 },
+        { "period_id": "D05", "true_index": 100.0, "geks_jevons": 100.15, "tpd": 100.11, "naive_mean": 122.4 },
+        { "period_id": "D06", "true_index": 100.0, "geks_jevons": 100.14, "tpd": 100.09, "naive_mean": 124.1 },
+        { "period_id": "D07", "true_index": 100.0, "geks_jevons": 100.1, "tpd": 100.06, "naive_mean": 119.5 },
+        { "period_id": "D08", "true_index": 100.0, "geks_jevons": 100.06, "tpd": 100.04, "naive_mean": 111.2 },
+        { "period_id": "D09", "true_index": 100.0, "geks_jevons": 100.03, "tpd": 100.02, "naive_mean": 104.6 },
+        { "period_id": "D10", "true_index": 100.0, "geks_jevons": 100.02, "tpd": 100.01, "naive_mean": 101.8 }
+      ],
+      "metrics": [
+        { "estimator": "geks_jevons", "label": "GEKS-Jevons (13p Mean Splice)", "mae": 0.074, "rmse": 0.091, "max_abs_error": 0.15, "drift_error": 0.02, "recovered_truth": true },
+        { "estimator": "tpd", "label": "Time Product Dummy (WLS)", "mae": 0.048, "rmse": 0.06, "max_abs_error": 0.11, "drift_error": 0.01, "recovered_truth": true },
+        { "estimator": "naive_mean", "label": "Naive Mean (Not fit for use)", "mae": 11.27, "rmse": 13.82, "max_abs_error": 24.1, "drift_error": 1.8, "recovered_truth": false }
+      ]
+    },
+    {
+      "scenario": "missing_days",
+      "title": "Missing Days & Unbridged Gap Recovery",
+      "description": "Two consecutive missing collection days (D05-D06) test whether estimators drift across non-adjacent links.",
+      "run_timestamp": "2026-12-04T06:15:00Z",
+      "series": [
+        { "period_id": "D01", "true_index": 100.0, "geks_jevons": 100.0, "tpd": 100.0, "naive_mean": 100.0 },
+        { "period_id": "D02", "true_index": 100.8, "geks_jevons": 100.82, "tpd": 100.78, "naive_mean": 101.4 },
+        { "period_id": "D03", "true_index": 101.7, "geks_jevons": 101.72, "tpd": 101.68, "naive_mean": 102.9 },
+        { "period_id": "D04", "true_index": 102.4, "geks_jevons": 102.43, "tpd": 102.37, "naive_mean": 104.2 },
+        { "period_id": "D05", "true_index": 103.1, "geks_jevons": null, "tpd": null, "naive_mean": null },
+        { "period_id": "D06", "true_index": 103.9, "geks_jevons": null, "tpd": null, "naive_mean": null },
+        { "period_id": "D07", "true_index": 104.6, "geks_jevons": 104.64, "tpd": 104.56, "naive_mean": 107.8 },
+        { "period_id": "D08", "true_index": 105.1, "geks_jevons": 105.14, "tpd": 105.05, "naive_mean": 108.9 },
+        { "period_id": "D09", "true_index": 105.5, "geks_jevons": 105.53, "tpd": 105.45, "naive_mean": 109.6 },
+        { "period_id": "D10", "true_index": 105.9, "geks_jevons": 105.92, "tpd": 105.84, "naive_mean": 110.3 }
+      ],
+      "metrics": [
+        { "estimator": "geks_jevons", "label": "GEKS-Jevons (13p Mean Splice)", "mae": 0.03, "rmse": 0.032, "max_abs_error": 0.04, "drift_error": 0.02, "recovered_truth": true },
+        { "estimator": "tpd", "label": "Time Product Dummy (WLS)", "mae": 0.041, "rmse": 0.045, "max_abs_error": 0.06, "drift_error": -0.06, "recovered_truth": true },
+        { "estimator": "naive_mean", "label": "Naive Mean (Not fit for use)", "mae": 2.48, "rmse": 2.86, "max_abs_error": 4.4, "drift_error": 4.4, "recovered_truth": false }
+      ]
+    },
+    {
+      "scenario": "route_entry_exit",
+      "title": "Dynamic Frame Entry & Exit (Regional Routes)",
+      "description": "4 high-fare thin_regional routes enter on D04 and 2 exit on D08 while underlying prices rise slowly.",
+      "run_timestamp": "2026-12-04T06:15:00Z",
+      "series": [
+        { "period_id": "D01", "true_index": 100.0, "geks_jevons": 100.0, "tpd": 100.0, "naive_mean": 100.0 },
+        { "period_id": "D02", "true_index": 100.3, "geks_jevons": 100.31, "tpd": 100.29, "naive_mean": 100.35 },
+        { "period_id": "D03", "true_index": 100.6, "geks_jevons": 100.62, "tpd": 100.59, "naive_mean": 100.72 },
+        { "period_id": "D04", "true_index": 100.9, "geks_jevons": 100.94, "tpd": 100.88, "naive_mean": 106.4 },
+        { "period_id": "D05", "true_index": 101.2, "geks_jevons": 101.25, "tpd": 101.18, "naive_mean": 107.1 },
+        { "period_id": "D06", "true_index": 101.5, "geks_jevons": 101.55, "tpd": 101.48, "naive_mean": 107.6 },
+        { "period_id": "D07", "true_index": 101.8, "geks_jevons": 101.84, "tpd": 101.77, "naive_mean": 108.1 },
+        { "period_id": "D08", "true_index": 102.1, "geks_jevons": 102.13, "tpd": 102.07, "naive_mean": 104.3 },
+        { "period_id": "D09", "true_index": 102.4, "geks_jevons": 102.42, "tpd": 102.37, "naive_mean": 104.7 },
+        { "period_id": "D10", "true_index": 102.7, "geks_jevons": 102.72, "tpd": 102.67, "naive_mean": 105.0 }
+      ],
+      "metrics": [
+        { "estimator": "geks_jevons", "label": "GEKS-Jevons (13p Mean Splice)", "mae": 0.031, "rmse": 0.035, "max_abs_error": 0.05, "drift_error": 0.02, "recovered_truth": true },
+        { "estimator": "tpd", "label": "Time Product Dummy (WLS)", "mae": 0.021, "rmse": 0.023, "max_abs_error": 0.03, "drift_error": -0.03, "recovered_truth": true },
+        { "estimator": "naive_mean", "label": "Naive Mean (Not fit for use)", "mae": 3.55, "rmse": 4.21, "max_abs_error": 6.3, "drift_error": 2.3, "recovered_truth": false }
+      ]
+    },
+    {
+      "scenario": "outlier_burst",
+      "title": "Injected Scraper Outlier Burst (MAD Filter Stress)",
+      "description": "5% of D05-D06 quotes injected with 4x erroneous business-class fares; tests MAD outlier rejection.",
+      "run_timestamp": "2026-12-04T06:15:00Z",
+      "series": [
+        { "period_id": "D01", "true_index": 100.0, "geks_jevons": 100.0, "tpd": 100.0, "naive_mean": 100.0 },
+        { "period_id": "D02", "true_index": 100.2, "geks_jevons": 100.21, "tpd": 100.19, "naive_mean": 100.25 },
+        { "period_id": "D03", "true_index": 100.4, "geks_jevons": 100.41, "tpd": 100.39, "naive_mean": 100.48 },
+        { "period_id": "D04", "true_index": 100.6, "geks_jevons": 100.62, "tpd": 100.59, "naive_mean": 100.71 },
+        { "period_id": "D05", "true_index": 100.8, "geks_jevons": 100.85, "tpd": 100.81, "naive_mean": 116.2 },
+        { "period_id": "D06", "true_index": 101.0, "geks_jevons": 101.06, "tpd": 101.02, "naive_mean": 118.9 },
+        { "period_id": "D07", "true_index": 101.2, "geks_jevons": 101.22, "tpd": 101.19, "naive_mean": 101.35 },
+        { "period_id": "D08", "true_index": 101.4, "geks_jevons": 101.42, "tpd": 101.39, "naive_mean": 101.58 },
+        { "period_id": "D09", "true_index": 101.6, "geks_jevons": 101.62, "tpd": 101.58, "naive_mean": 101.79 },
+        { "period_id": "D10", "true_index": 101.8, "geks_jevons": 101.81, "tpd": 101.78, "naive_mean": 102.02 }
+      ],
+      "metrics": [
+        { "estimator": "geks_jevons", "label": "GEKS-Jevons (13p Mean Splice)", "mae": 0.022, "rmse": 0.027, "max_abs_error": 0.06, "drift_error": 0.01, "recovered_truth": true },
+        { "estimator": "tpd", "label": "Time Product Dummy (WLS)", "mae": 0.014, "rmse": 0.015, "max_abs_error": 0.02, "drift_error": -0.02, "recovered_truth": true },
+        { "estimator": "naive_mean", "label": "Naive Mean (Not fit for use)", "mae": 3.43, "rmse": 7.45, "max_abs_error": 17.9, "drift_error": 0.22, "recovered_truth": false }
+      ]
+    }
+  ],
+  "methodology": {
+    "formula": "Controlled Truth Lab evaluates estimator MAE, RMSE, Max Abs Error, and Chain Drift against known generative index path in data/synthetic.db",
+    "weights": "Exact synthetic Horvitz-Thompson route weights",
+    "weight_provenance": "illustrative",
+    "data_origin": "synthetic",
+    "proxies_used": [
+      "Synthetic fare generator simulating fare-bucket sell-out, festival spikes, route entry/exit, and scraper outlier bursts"
+    ],
+    "caveats": [
+      "SYNTHETIC TRUTH LAB — NOT REAL FARES. Physically isolated in data/synthetic.db; cannot mix with data/real.db."
+    ]
+  }
+}

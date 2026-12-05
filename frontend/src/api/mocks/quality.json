@@ -1,0 +1,257 @@
+{
+  "by_index_id": {
+    "idx_A_geks_2026W48": {
+      "index_id": "idx_A_geks_2026W48",
+      "series_id": "SER_A_H21_ALL_INCL",
+      "series_type": "A",
+      "period_id": "2026-W48",
+      "entity_id": "IN",
+      "level": "national",
+      "value": 108.42,
+      "overall_grade": "B",
+      "grade_reason": "Worst-of rule: Thin-cell share (0.16) exceeds Grade A threshold (<= 0.10), binding overall grade to B.",
+      "status": "provisional",
+      "ci_lower": 107.31,
+      "ci_upper": 109.53,
+      "dispersion": 0.118,
+      "contributing_sources": ["airline_direct_api", "ota_meta_a"],
+      "components": [
+        {
+          "key": "matched_obs",
+          "label": "Matched Observations",
+          "measured_value": 518,
+          "formatted_value": "518",
+          "unit": "count",
+          "direction": "gte",
+          "thresholds": { "A": 500, "B": 200, "C": 50 },
+          "grade": "A",
+          "is_binding_worst": false
+        },
+        {
+          "key": "contributing_cells",
+          "label": "Contributing Cells",
+          "measured_value": 34,
+          "formatted_value": "34",
+          "unit": "count",
+          "direction": "gte",
+          "thresholds": { "A": 30, "B": 15, "C": 5 },
+          "grade": "A",
+          "is_binding_worst": false
+        },
+        {
+          "key": "thin_cell_share",
+          "label": "Thin-Cell Share (<3 obs/cell)",
+          "measured_value": 0.16,
+          "formatted_value": "16.0%",
+          "unit": "share",
+          "direction": "lte",
+          "thresholds": { "A": 0.10, "B": 0.25, "C": 0.50 },
+          "grade": "B",
+          "is_binding_worst": true
+        },
+        {
+          "key": "surrogate_share",
+          "label": "Surrogate-Product Share",
+          "measured_value": 0.04,
+          "formatted_value": "4.0%",
+          "unit": "share",
+          "direction": "lte",
+          "thresholds": { "A": 0.05, "B": 0.25, "C": 0.60 },
+          "grade": "A",
+          "is_binding_worst": false
+        },
+        {
+          "key": "spliced_share",
+          "label": "Spliced-Cell Share",
+          "measured_value": 0.09,
+          "formatted_value": "9.0%",
+          "unit": "share",
+          "direction": "lte",
+          "thresholds": { "A": 0.10, "B": 0.30, "C": 0.60 },
+          "grade": "A",
+          "is_binding_worst": false
+        }
+      ],
+      "methodology": {
+        "formula": "Worst-of rule across 5 statutory coverage indicators: overall_grade = min(g_1, g_2, g_3, g_4, g_5); no compensatory averaging.",
+        "weights": "Stratified systematic PPS Horvitz-Thompson route weights",
+        "weight_provenance": "illustrative",
+        "data_origin": "real",
+        "proxies_used": [
+          "Bootstrap percentile confidence interval (B=500 route-stratum resamples)",
+          "Illustrative route size measures (non-DGCA)"
+        ],
+        "caveats": [
+          "Coverage grade reflects structural data completeness, not absence of sampling variance."
+        ]
+      }
+    },
+    "idx_A_geks_2026W45": {
+      "index_id": "idx_A_geks_2026W45",
+      "series_id": "SER_A_H21_ALL_INCL",
+      "series_type": "A",
+      "period_id": "2026-W45",
+      "entity_id": "IN",
+      "level": "national",
+      "value": 118.4,
+      "overall_grade": "B",
+      "grade_reason": "Worst-of rule: Thin-cell share (0.21), Spliced share (0.19), Surrogate share (0.09), and Matched obs (452) all bind at Grade B.",
+      "status": "revised",
+      "ci_lower": 116.65,
+      "ci_upper": 120.15,
+      "dispersion": 0.179,
+      "contributing_sources": ["airline_direct_api", "ota_meta_a"],
+      "components": [
+        {
+          "key": "matched_obs",
+          "label": "Matched Observations",
+          "measured_value": 452,
+          "formatted_value": "452",
+          "unit": "count",
+          "direction": "gte",
+          "thresholds": { "A": 500, "B": 200, "C": 50 },
+          "grade": "B",
+          "is_binding_worst": true
+        },
+        {
+          "key": "contributing_cells",
+          "label": "Contributing Cells",
+          "measured_value": 30,
+          "formatted_value": "30",
+          "unit": "count",
+          "direction": "gte",
+          "thresholds": { "A": 30, "B": 15, "C": 5 },
+          "grade": "A",
+          "is_binding_worst": false
+        },
+        {
+          "key": "thin_cell_share",
+          "label": "Thin-Cell Share (<3 obs/cell)",
+          "measured_value": 0.21,
+          "formatted_value": "21.0%",
+          "unit": "share",
+          "direction": "lte",
+          "thresholds": { "A": 0.10, "B": 0.25, "C": 0.50 },
+          "grade": "B",
+          "is_binding_worst": true
+        },
+        {
+          "key": "surrogate_share",
+          "label": "Surrogate-Product Share",
+          "measured_value": 0.09,
+          "formatted_value": "9.0%",
+          "unit": "share",
+          "direction": "lte",
+          "thresholds": { "A": 0.05, "B": 0.25, "C": 0.60 },
+          "grade": "B",
+          "is_binding_worst": true
+        },
+        {
+          "key": "spliced_share",
+          "label": "Spliced-Cell Share",
+          "measured_value": 0.19,
+          "formatted_value": "19.0%",
+          "unit": "share",
+          "direction": "lte",
+          "thresholds": { "A": 0.10, "B": 0.30, "C": 0.60 },
+          "grade": "B",
+          "is_binding_worst": true
+        }
+      ],
+      "methodology": {
+        "formula": "Worst-of rule across 5 statutory coverage indicators: overall_grade = min(g_1, g_2, g_3, g_4, g_5); no compensatory averaging.",
+        "weights": "Stratified systematic PPS Horvitz-Thompson route weights",
+        "weight_provenance": "illustrative",
+        "data_origin": "real",
+        "proxies_used": [
+          "Bootstrap percentile confidence interval (B=500 route-stratum resamples)",
+          "Illustrative route size measures (non-DGCA)"
+        ],
+        "caveats": [
+          "Peak festival week showed higher cell turnover and fare-bucket sell-outs."
+        ]
+      }
+    },
+    "idx_A_geks_2026W46": {
+      "index_id": "idx_A_geks_2026W46",
+      "series_id": "SER_A_H21_ALL_INCL",
+      "series_type": "A",
+      "period_id": "2026-W46",
+      "entity_id": "IN",
+      "level": "national",
+      "value": 111.2,
+      "overall_grade": "A",
+      "grade_reason": "All 5 coverage components satisfy Grade A statutory thresholds.",
+      "status": "final",
+      "ci_lower": 110.1,
+      "ci_upper": 112.3,
+      "dispersion": 0.125,
+      "contributing_sources": ["airline_direct_api", "ota_meta_a"],
+      "components": [
+        {
+          "key": "matched_obs",
+          "label": "Matched Observations",
+          "measured_value": 544,
+          "formatted_value": "544",
+          "unit": "count",
+          "direction": "gte",
+          "thresholds": { "A": 500, "B": 200, "C": 50 },
+          "grade": "A",
+          "is_binding_worst": false
+        },
+        {
+          "key": "contributing_cells",
+          "label": "Contributing Cells",
+          "measured_value": 35,
+          "formatted_value": "35",
+          "unit": "count",
+          "direction": "gte",
+          "thresholds": { "A": 30, "B": 15, "C": 5 },
+          "grade": "A",
+          "is_binding_worst": false
+        },
+        {
+          "key": "thin_cell_share",
+          "label": "Thin-Cell Share (<3 obs/cell)",
+          "measured_value": 0.09,
+          "formatted_value": "9.0%",
+          "unit": "share",
+          "direction": "lte",
+          "thresholds": { "A": 0.10, "B": 0.25, "C": 0.50 },
+          "grade": "A",
+          "is_binding_worst": false
+        },
+        {
+          "key": "surrogate_share",
+          "label": "Surrogate-Product Share",
+          "measured_value": 0.04,
+          "formatted_value": "4.0%",
+          "unit": "share",
+          "direction": "lte",
+          "thresholds": { "A": 0.05, "B": 0.25, "C": 0.60 },
+          "grade": "A",
+          "is_binding_worst": false
+        },
+        {
+          "key": "spliced_share",
+          "label": "Spliced-Cell Share",
+          "measured_value": 0.08,
+          "formatted_value": "8.0%",
+          "unit": "share",
+          "direction": "lte",
+          "thresholds": { "A": 0.10, "B": 0.30, "C": 0.60 },
+          "grade": "A",
+          "is_binding_worst": false
+        }
+      ],
+      "methodology": {
+        "formula": "Worst-of rule across 5 statutory coverage indicators: overall_grade = min(g_1, g_2, g_3, g_4, g_5).",
+        "weights": "Stratified systematic PPS Horvitz-Thompson route weights",
+        "weight_provenance": "illustrative",
+        "data_origin": "real",
+        "proxies_used": ["Illustrative route size measures (non-DGCA)"],
+        "caveats": []
+      }
+    }
+  }
+}

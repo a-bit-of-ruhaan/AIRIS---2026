@@ -1,0 +1,52 @@
+{
+  "dates": [
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04"
+  ],
+  "sources": ["airline_direct_api", "ota_meta_a", "ota_meta_b"],
+  "entries": [
+    { "status_date": "2026-11-28", "source": "airline_direct_api", "status": "working", "details": "418/420 quotes captured" },
+    { "status_date": "2026-11-29", "source": "airline_direct_api", "status": "working", "details": "414/420 quotes captured" },
+    { "status_date": "2026-11-30", "source": "airline_direct_api", "status": "working", "details": "411/420 quotes captured" },
+    { "status_date": "2026-12-01", "source": "airline_direct_api", "status": "working", "details": "412/420 quotes captured" },
+    { "status_date": "2026-12-02", "source": "airline_direct_api", "status": "working", "details": "416/420 quotes captured" },
+    { "status_date": "2026-12-03", "source": "airline_direct_api", "status": "working", "details": "409/420 quotes captured" },
+    { "status_date": "2026-12-04", "source": "airline_direct_api", "status": "working", "details": "415/420 quotes captured" },
+
+    { "status_date": "2026-11-28", "source": "ota_meta_a", "status": "working", "details": "348/360 quotes captured" },
+    { "status_date": "2026-11-29", "source": "ota_meta_a", "status": "working", "details": "342/360 quotes captured" },
+    { "status_date": "2026-11-30", "source": "ota_meta_a", "status": "degraded", "details": "Partial timeout on thin_regional (284/360)" },
+    { "status_date": "2026-12-01", "source": "ota_meta_a", "status": "working", "details": "344/360 quotes captured" },
+    { "status_date": "2026-12-02", "source": "ota_meta_a", "status": "working", "details": "349/360 quotes captured" },
+    { "status_date": "2026-12-03", "source": "ota_meta_a", "status": "working", "details": "345/360 quotes captured" },
+    { "status_date": "2026-12-04", "source": "ota_meta_a", "status": "working", "details": "351/360 quotes captured" },
+
+    { "status_date": "2026-11-28", "source": "ota_meta_b", "status": "blocked", "details": "HTTP 403 WAF challenge; robots_allowed=true" },
+    { "status_date": "2026-11-29", "source": "ota_meta_b", "status": "blocked", "details": "HTTP 403 WAF challenge; circuit breaker open" },
+    { "status_date": "2026-11-30", "source": "ota_meta_b", "status": "blocked", "details": "HTTP 403 WAF challenge; circuit breaker open" },
+    { "status_date": "2026-12-01", "source": "ota_meta_b", "status": "blocked", "details": "HTTP 403/429; halted politely" },
+    { "status_date": "2026-12-02", "source": "ota_meta_b", "status": "blocked", "details": "HTTP 403 WAF challenge" },
+    { "status_date": "2026-12-03", "source": "ota_meta_b", "status": "blocked", "details": "HTTP 403 WAF challenge" },
+    { "status_date": "2026-12-04", "source": "ota_meta_b", "status": "blocked", "details": "HTTP 403 WAF challenge" }
+  ],
+  "summary": {
+    "working_count": 2,
+    "degraded_count": 0,
+    "blocked_count": 1
+  },
+  "methodology": {
+    "formula": "Daily source availability matrix recorded per source_date in source_status table",
+    "weights": "Not applicable",
+    "weight_provenance": "illustrative",
+    "data_origin": "real",
+    "proxies_used": [],
+    "caveats": [
+      "Only 2 of 3 configured sources are actively supplying quotes; ota_meta_b is transparently reported as blocked."
+    ]
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "by_key": {
+    "SER_A_H21_ALL_INCL::2026-W47": {
+      "series_id": "SER_A_H21_ALL_INCL",
+      "period_id": "2026-W47",
+      "vintages": [
+        {
+          "vintage_id": 41,
+          "index_id": "idx_A_geks_2026W47",
+          "series_id": "SER_A_H21_ALL_INCL",
+          "series_type": "A",
+          "level": "national",
+          "entity_id": "IN",
+          "period_id": "2026-W47",
+          "previous_value": null,
+          "published_value": 109.45,
+          "delta": null,
+          "published_at": "2026-11-24T07:30:00Z",
+          "reason": "Initial provisional release at T+1d after collection close.",
+          "status": "provisional"
+        },
+        {
+          "vintage_id": 42,
+          "index_id": "idx_A_geks_2026W47",
+          "series_id": "SER_A_H21_ALL_INCL",
+          "series_type": "A",
+          "level": "national",
+          "entity_id": "IN",
+          "period_id": "2026-W47",
+          "previous_value": 109.45,
+          "published_value": 109.1,
+          "delta": -0.35,
+          "published_at": "2026-11-28T10:15:00Z",
+          "reason": "Re-estimated after delayed thin_regional cells from ota_meta_a passed canary verification (+24 matched obs).",
+          "status": "revised"
+        },
+        {
+          "vintage_id": 43,
+          "index_id": "idx_A_geks_2026W47",
+          "series_id": "SER_A_H21_ALL_INCL",
+          "series_type": "A",
+          "level": "national",
+          "entity_id": "IN",
+          "period_id": "2026-W47",
+          "previous_value": 109.1,
+          "published_value": 109.1,
+          "delta": 0.0,
+          "published_at": "2026-12-01T10:10:00Z",
+          "reason": "Rolling 13-period GEKS window stabilised; no further numerical change.",
+          "status": "revised"
+        }
+      ]
+    },
+    "SER_A_H21_ALL_INCL::2026-W45": {
+      "series_id": "SER_A_H21_ALL_INCL",
+      "period_id": "2026-W45",
+      "vintages": [
+        {
+          "vintage_id": 31,
+          "index_id": "idx_A_geks_2026W45",
+          "series_id": "SER_A_H21_ALL_INCL",
+          "series_type": "A",
+          "level": "national",
+          "entity_id": "IN",
+          "period_id": "2026-W45",
+          "previous_value": null,
+          "published_value": 117.92,
+          "delta": null,
+          "published_at": "2026-11-10T07:30:00Z",
+          "reason": "Initial provisional release during peak Diwali week.",
+          "status": "provisional"
+        },
+        {
+          "vintage_id": 32,
+          "index_id": "idx_A_geks_2026W45",
+          "series_id": "SER_A_H21_ALL_INCL",
+          "series_type": "A",
+          "level": "national",
+          "entity_id": "IN",
+          "period_id": "2026-W45",
+          "previous_value": 117.92,
+          "published_value": 118.4,
+          "delta": 0.48,
+          "published_at": "2026-11-18T09:20:00Z",
+          "reason": "Mean-splice recalculation incorporating 2026-W46 bilateral Jevons links.",
+          "status": "revised"
+        }
+      ]
+    },
+    "SER_A_H21_ALL_INCL::2026-W48": {
+      "series_id": "SER_A_H21_ALL_INCL",
+      "period_id": "2026-W48",
+      "vintages": [
+        {
+          "vintage_id": 51,
+          "index_id": "idx_A_geks_2026W48",
+          "series_id": "SER_A_H21_ALL_INCL",
+          "series_type": "A",
+          "level": "national",
+          "entity_id": "IN",
+          "period_id": "2026-W48",
+          "previous_value": null,
+          "published_value": 108.42,
+          "delta": null,
+          "published_at": "2026-12-04T07:45:00Z",
+          "reason": "First provisional publication; subject to 1-week rolling window splice check.",
+          "status": "provisional"
+        }
+      ]
+    },
+    "SER_A_H21_ALL_INCL::2026-W46": {
+      "series_id": "SER_A_H21_ALL_INCL",
+      "period_id": "2026-W46",
+      "vintages": [
+        {
+          "vintage_id": 36,
+          "index_id": "idx_A_geks_2026W46",
+          "series_id": "SER_A_H21_ALL_INCL",
+          "series_type": "A",
+          "level": "national",
+          "entity_id": "IN",
+          "period_id": "2026-W46",
+          "previous_value": null,
+          "published_value": 111.2,
+          "delta": null,
+          "published_at": "2026-11-17T08:00:00Z",
+          "reason": "Initial provisional publication.",
+          "status": "provisional"
+        },
+        {
+          "vintage_id": 37,
+          "index_id": "idx_A_geks_2026W46",
+          "series_id": "SER_A_H21_ALL_INCL",
+          "series_type": "A",
+          "level": "national",
+          "entity_id": "IN",
+          "period_id": "2026-W46",
+          "previous_value": 111.2,
+          "published_value": 111.2,
+          "delta": 0.0,
+          "published_at": "2026-11-23T08:00:00Z",
+          "reason": "Frozen as final after 7-day audit window with zero revisions.",
+          "status": "final"
+        }
+      ]
+    }
+  },
+  "available_periods": ["2026-W48", "2026-W47", "2026-W46", "2026-W45"],
+  "available_series": [
+    {
+      "series_id": "SER_A_H21_ALL_INCL",
+      "label": "Series A — Booking Horizon Fixed (21d Headline)",
+      "series_type": "A"
+    }
+  ],
+  "methodology": {
+    "formula": "Append-only index_vintage ledger tracking provisional -> revised -> final releases with explicit revision reason",
+    "weights": "Stratified systematic PPS Horvitz-Thompson route weights",
+    "weight_provenance": "illustrative",
+    "data_origin": "real",
+    "proxies_used": ["Illustrative route size measures (non-DGCA)"],
+    "caveats": [
+      "Rolling GEKS-Jevons with mean splice can revise the latest 1-2 provisional periods when new bilateral links arrive."
+    ]
+  }
+}

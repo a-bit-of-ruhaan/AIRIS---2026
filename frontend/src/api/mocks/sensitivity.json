@@ -1,0 +1,188 @@
+{
+  "series_type": "A",
+  "level": "national",
+  "entity_id": "IN",
+  "points": [
+    {
+      "period_id": "2026-W37",
+      "all_inclusive": 100.0,
+      "base_fare": 100.0,
+      "mean_splice": 100.0,
+      "movement_splice": 100.0,
+      "window_splice": 100.0,
+      "geks_jevons": 100.0,
+      "tpd": 100.0,
+      "is_degraded_excluded": false
+    },
+    {
+      "period_id": "2026-W38",
+      "all_inclusive": 101.24,
+      "base_fare": 101.48,
+      "mean_splice": 101.24,
+      "movement_splice": 101.26,
+      "window_splice": 101.21,
+      "geks_jevons": 101.24,
+      "tpd": 101.18,
+      "is_degraded_excluded": false
+    },
+    {
+      "period_id": "2026-W39",
+      "all_inclusive": 102.6,
+      "base_fare": 103.05,
+      "mean_splice": 102.6,
+      "movement_splice": 102.68,
+      "window_splice": 102.52,
+      "geks_jevons": 102.6,
+      "tpd": 102.45,
+      "is_degraded_excluded": false
+    },
+    {
+      "period_id": "2026-W40",
+      "all_inclusive": 104.15,
+      "base_fare": 104.88,
+      "mean_splice": 104.15,
+      "movement_splice": 104.29,
+      "window_splice": 104.04,
+      "geks_jevons": 104.15,
+      "tpd": 103.9,
+      "is_degraded_excluded": false
+    },
+    {
+      "period_id": "2026-W41",
+      "all_inclusive": null,
+      "base_fare": null,
+      "mean_splice": null,
+      "movement_splice": null,
+      "window_splice": null,
+      "geks_jevons": null,
+      "tpd": null,
+      "is_degraded_excluded": true
+    },
+    {
+      "period_id": "2026-W42",
+      "all_inclusive": null,
+      "base_fare": null,
+      "mean_splice": null,
+      "movement_splice": null,
+      "window_splice": null,
+      "geks_jevons": null,
+      "tpd": null,
+      "is_degraded_excluded": false
+    },
+    {
+      "period_id": "2026-W43",
+      "all_inclusive": 106.8,
+      "base_fare": 107.92,
+      "mean_splice": 106.8,
+      "movement_splice": 107.02,
+      "window_splice": 106.65,
+      "geks_jevons": 106.8,
+      "tpd": 106.4,
+      "is_degraded_excluded": false
+    },
+    {
+      "period_id": "2026-W44",
+      "all_inclusive": 114.95,
+      "base_fare": 117.34,
+      "mean_splice": 114.95,
+      "movement_splice": 115.48,
+      "window_splice": 114.62,
+      "geks_jevons": 114.95,
+      "tpd": 114.1,
+      "is_degraded_excluded": false
+    },
+    {
+      "period_id": "2026-W45",
+      "all_inclusive": 118.4,
+      "base_fare": 121.3,
+      "mean_splice": 118.4,
+      "movement_splice": 119.12,
+      "window_splice": 117.98,
+      "geks_jevons": 118.4,
+      "tpd": 116.85,
+      "is_degraded_excluded": false
+    },
+    {
+      "period_id": "2026-W46",
+      "all_inclusive": 111.2,
+      "base_fare": 113.05,
+      "mean_splice": 111.2,
+      "movement_splice": 111.55,
+      "window_splice": 110.94,
+      "geks_jevons": 111.2,
+      "tpd": 110.95,
+      "is_degraded_excluded": false
+    },
+    {
+      "period_id": "2026-W47",
+      "all_inclusive": 109.1,
+      "base_fare": 110.65,
+      "mean_splice": 109.1,
+      "movement_splice": 109.34,
+      "window_splice": 108.91,
+      "geks_jevons": 109.1,
+      "tpd": 108.92,
+      "is_degraded_excluded": false
+    },
+    {
+      "period_id": "2026-W48",
+      "all_inclusive": 108.42,
+      "base_fare": 109.88,
+      "mean_splice": 108.42,
+      "movement_splice": 108.64,
+      "window_splice": 108.25,
+      "geks_jevons": 108.42,
+      "tpd": 108.15,
+      "is_degraded_excluded": false
+    }
+  ],
+  "divergence_findings": [
+    {
+      "level": "national",
+      "entity_id": "IN",
+      "period_id": "2026-W44",
+      "geks_value": 114.95,
+      "tpd_value": 114.1,
+      "abs_diff": 0.85,
+      "rel_diff": 0.00745,
+      "tolerance": 0.75,
+      "flagged": true,
+      "interpretation": "Festival surge caused high cell turnover on metro_tier2 routes; TPD WLS regression shrinks thinly observed high-fare cells toward the window mean."
+    },
+    {
+      "level": "national",
+      "entity_id": "IN",
+      "period_id": "2026-W45",
+      "geks_value": 118.4,
+      "tpd_value": 116.85,
+      "abs_diff": 1.55,
+      "rel_diff": 0.01326,
+      "tolerance": 0.75,
+      "flagged": true,
+      "interpretation": "Peak Diwali week (2026-W45) exhibited 19% spliced-cell share and elevated dispersion (0.179); GEKS-Jevons and TPD diverge by 1.55 index points (> 0.75 tolerance)."
+    },
+    {
+      "level": "national",
+      "entity_id": "IN",
+      "period_id": "2026-W48",
+      "geks_value": 108.42,
+      "tpd_value": 108.15,
+      "abs_diff": 0.27,
+      "rel_diff": 0.0025,
+      "tolerance": 0.75,
+      "flagged": false,
+      "interpretation": "Within tolerance (0.27 <= 0.75); GEKS-Jevons and TPD agree closely."
+    }
+  ],
+  "methodology": {
+    "formula": "Sensitivity suite comparing (1) All-Inclusive vs Base Fare, (2) Mean vs Movement vs Window Splice, (3) GEKS-Jevons vs TPD",
+    "weights": "Stratified systematic PPS Horvitz-Thompson route weights",
+    "weight_provenance": "illustrative",
+    "data_origin": "real",
+    "proxies_used": ["Fixed airport UDF/ASF + 5%/12% GST rules separate base fare from all-inclusive fare"],
+    "caveats": [
+      "Base fare exhibits slightly higher percentage amplitude because fixed airport fees (UDF/ASF) dampen relative swings in all-inclusive fares.",
+      "Periods exceeding |GEKS - TPD| > 0.75 index points are automatically surfaced in estimator_divergence."
+    ]
+  }
+}

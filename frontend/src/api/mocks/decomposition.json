@@ -1,0 +1,103 @@
+{
+  "index_id": "idx_A_geks_2026W48",
+  "series_id": "SER_A_H21_ALL_INCL",
+  "level": "national",
+  "entity_id": "IN",
+  "period_id": "2026-W48",
+  "points": [
+    {
+      "period_id": "2026-W38",
+      "naive_log_rel": 0.02859,
+      "matched_log_rel": 0.01232,
+      "composition_effect": 0.01627,
+      "naive_pct_change": 2.9,
+      "matched_pct_change": 1.24,
+      "composition_pct_effect": 1.66
+    },
+    {
+      "period_id": "2026-W39",
+      "naive_log_rel": 0.024,
+      "matched_log_rel": 0.01334,
+      "composition_effect": 0.01066,
+      "naive_pct_change": 2.43,
+      "matched_pct_change": 1.34,
+      "composition_pct_effect": 1.09
+    },
+    {
+      "period_id": "2026-W40",
+      "naive_log_rel": 0.04135,
+      "matched_log_rel": 0.01499,
+      "composition_effect": 0.02636,
+      "naive_pct_change": 4.22,
+      "matched_pct_change": 1.51,
+      "composition_pct_effect": 2.71
+    },
+    {
+      "period_id": "2026-W43",
+      "naive_log_rel": 0.04233,
+      "matched_log_rel": 0.02513,
+      "composition_effect": 0.0172,
+      "naive_pct_change": 4.32,
+      "matched_pct_change": 2.54,
+      "composition_pct_effect": 1.78
+    },
+    {
+      "period_id": "2026-W44",
+      "naive_log_rel": 0.10902,
+      "matched_log_rel": 0.07354,
+      "composition_effect": 0.03548,
+      "naive_pct_change": 11.52,
+      "matched_pct_change": 7.63,
+      "composition_pct_effect": 3.89
+    },
+    {
+      "period_id": "2026-W45",
+      "naive_log_rel": 0.04101,
+      "matched_log_rel": 0.02957,
+      "composition_effect": 0.01144,
+      "naive_pct_change": 4.19,
+      "matched_pct_change": 3.0,
+      "composition_pct_effect": 1.19
+    },
+    {
+      "period_id": "2026-W46",
+      "naive_log_rel": -0.09236,
+      "matched_log_rel": -0.06274,
+      "composition_effect": -0.02962,
+      "naive_pct_change": -8.82,
+      "matched_pct_change": -6.08,
+      "composition_pct_effect": -2.74
+    },
+    {
+      "period_id": "2026-W47",
+      "naive_log_rel": -0.03138,
+      "matched_log_rel": -0.01907,
+      "composition_effect": -0.01231,
+      "naive_pct_change": -3.09,
+      "matched_pct_change": -1.89,
+      "composition_pct_effect": -1.2
+    },
+    {
+      "period_id": "2026-W48",
+      "naive_log_rel": -0.01499,
+      "matched_log_rel": -0.00625,
+      "composition_effect": -0.00874,
+      "naive_pct_change": -1.49,
+      "matched_pct_change": -0.62,
+      "composition_pct_effect": -0.87
+    }
+  ],
+  "methodology": {
+    "formula": "ln(I_naive,t / I_naive,t-1) = matched_log_rel (pure price change) + composition_effect (mix-shift distortion)",
+    "weights": "Stratified systematic PPS Horvitz-Thompson route weights",
+    "weight_provenance": "illustrative",
+    "data_origin": "real",
+    "proxies_used": [
+      "Matched-cell Jevons log-relative as pure price benchmark",
+      "Residual log difference attributed to bucket sell-out / route mix shift"
+    ],
+    "caveats": [
+      "During festival weeks (2026-W44), cheap L14SAVER buckets sell out first, creating +3.89 pp fake composition inflation in the Naive Mean."
+    ]
+  }
+}

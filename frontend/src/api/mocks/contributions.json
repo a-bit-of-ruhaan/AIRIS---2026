@@ -1,0 +1,387 @@
+{
+  "by_period": {
+    "2026-W48": {
+      "index_id": "idx_A_geks_2026W48",
+      "series_id": "SER_A_H21_ALL_INCL",
+      "period_id": "2026-W48",
+      "total_index_prev": 109.1,
+      "total_index_curr": 108.42,
+      "total_movement_pts": -0.68,
+      "by_dimension": {
+        "route": [
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "route",
+            "component_id": "DEL-BOM",
+            "component_label": "DEL-BOM (Delhi -> Mumbai)",
+            "period_id": "2026-W48",
+            "weight": 0.192,
+            "component_index_prev": 109.4,
+            "component_index_curr": 107.6,
+            "contribution": -0.35
+          },
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "route",
+            "component_id": "BOM-DEL",
+            "component_label": "BOM-DEL (Mumbai -> Delhi)",
+            "period_id": "2026-W48",
+            "weight": 0.184,
+            "component_index_prev": 109.8,
+            "component_index_curr": 108.1,
+            "contribution": -0.31
+          },
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "route",
+            "component_id": "BLR-DEL",
+            "component_label": "BLR-DEL (Bengaluru -> Delhi)",
+            "period_id": "2026-W48",
+            "weight": 0.145,
+            "component_index_prev": 108.5,
+            "component_index_curr": 107.2,
+            "contribution": -0.19
+          },
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "route",
+            "component_id": "DEL-BLR",
+            "component_label": "DEL-BLR (Delhi -> Bengaluru)",
+            "period_id": "2026-W48",
+            "weight": 0.148,
+            "component_index_prev": 108.9,
+            "component_index_curr": 108.1,
+            "contribution": -0.12
+          },
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "route",
+            "component_id": "DEL-HYD",
+            "component_label": "DEL-HYD (Delhi -> Hyderabad)",
+            "period_id": "2026-W48",
+            "weight": 0.112,
+            "component_index_prev": 107.8,
+            "component_index_curr": 108.6,
+            "contribution": 0.09
+          },
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "route",
+            "component_id": "CCU-GAU",
+            "component_label": "CCU-GAU (Kolkata -> Guwahati)",
+            "period_id": "2026-W48",
+            "weight": 0.088,
+            "component_index_prev": 110.2,
+            "component_index_curr": 112.1,
+            "contribution": 0.17
+          },
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "route",
+            "component_id": "GAU-IMF",
+            "component_label": "GAU-IMF (Guwahati -> Imphal)",
+            "period_id": "2026-W48",
+            "weight": 0.049,
+            "component_index_prev": 111.5,
+            "component_index_curr": 112.9,
+            "contribution": 0.07
+          },
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "route",
+            "component_id": "DEL-PNQ",
+            "component_label": "DEL-PNQ (Delhi -> Pune)",
+            "period_id": "2026-W48",
+            "weight": 0.082,
+            "component_index_prev": 108.4,
+            "component_index_curr": 107.9,
+            "contribution": -0.04
+          }
+        ],
+        "carrier": [
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "carrier",
+            "component_id": "6E",
+            "component_label": "6E (IndiGo)",
+            "period_id": "2026-W48",
+            "weight": 0.56,
+            "component_index_prev": 109.4,
+            "component_index_curr": 108.5,
+            "contribution": -0.50
+          },
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "carrier",
+            "component_id": "AI",
+            "component_label": "AI (Air India)",
+            "period_id": "2026-W48",
+            "weight": 0.24,
+            "component_index_prev": 108.8,
+            "component_index_curr": 107.9,
+            "contribution": -0.22
+          },
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "carrier",
+            "component_id": "QP",
+            "component_label": "QP (Akasa Air)",
+            "period_id": "2026-W48",
+            "weight": 0.11,
+            "component_index_prev": 107.9,
+            "component_index_curr": 108.4,
+            "contribution": 0.06
+          },
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "carrier",
+            "component_id": "IX",
+            "component_label": "IX (Air India Express)",
+            "period_id": "2026-W48",
+            "weight": 0.09,
+            "component_index_prev": 109.6,
+            "component_index_curr": 109.4,
+            "contribution": -0.02
+          }
+        ],
+        "horizon": [
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "horizon",
+            "component_id": "H21",
+            "component_label": "21-Day Advance Horizon (Headline)",
+            "period_id": "2026-W48",
+            "weight": 1.0,
+            "component_index_prev": 109.1,
+            "component_index_curr": 108.42,
+            "contribution": -0.68
+          }
+        ]
+      }
+    },
+    "2026-W44": {
+      "index_id": "idx_A_geks_2026W44",
+      "series_id": "SER_A_H21_ALL_INCL",
+      "period_id": "2026-W44",
+      "total_index_prev": 106.8,
+      "total_index_curr": 114.95,
+      "total_movement_pts": 8.15,
+      "by_dimension": {
+        "route": [
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "route",
+            "component_id": "DEL-BOM",
+            "component_label": "DEL-BOM (Delhi -> Mumbai)",
+            "period_id": "2026-W44",
+            "weight": 0.192,
+            "component_index_prev": 107.1,
+            "component_index_curr": 118.4,
+            "contribution": 2.17
+          },
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "route",
+            "component_id": "BOM-DEL",
+            "component_label": "BOM-DEL (Mumbai -> Delhi)",
+            "period_id": "2026-W44",
+            "weight": 0.184,
+            "component_index_prev": 106.9,
+            "component_index_curr": 117.1,
+            "contribution": 1.88
+          },
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "route",
+            "component_id": "BLR-DEL",
+            "component_label": "BLR-DEL (Bengaluru -> Delhi)",
+            "period_id": "2026-W44",
+            "weight": 0.145,
+            "component_index_prev": 106.4,
+            "component_index_curr": 116.5,
+            "contribution": 1.46
+          },
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "route",
+            "component_id": "DEL-BLR",
+            "component_label": "DEL-BLR (Delhi -> Bengaluru)",
+            "period_id": "2026-W44",
+            "weight": 0.148,
+            "component_index_prev": 106.7,
+            "component_index_curr": 114.8,
+            "contribution": 1.2
+          },
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "route",
+            "component_id": "CCU-GAU",
+            "component_label": "CCU-GAU (Kolkata -> Guwahati)",
+            "period_id": "2026-W44",
+            "weight": 0.088,
+            "component_index_prev": 107.2,
+            "component_index_curr": 115.6,
+            "contribution": 0.74
+          },
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "route",
+            "component_id": "DEL-HYD",
+            "component_label": "DEL-HYD (Delhi -> Hyderabad)",
+            "period_id": "2026-W44",
+            "weight": 0.112,
+            "component_index_prev": 106.5,
+            "component_index_curr": 110.9,
+            "contribution": 0.49
+          },
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "route",
+            "component_id": "DEL-PNQ",
+            "component_label": "DEL-PNQ (Delhi -> Pune)",
+            "period_id": "2026-W44",
+            "weight": 0.082,
+            "component_index_prev": 106.2,
+            "component_index_curr": 109.1,
+            "contribution": 0.24
+          },
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "route",
+            "component_id": "GAU-IMF",
+            "component_label": "GAU-IMF (Guwahati -> Imphal)",
+            "period_id": "2026-W44",
+            "weight": 0.049,
+            "component_index_prev": 108.1,
+            "component_index_curr": 107.5,
+            "contribution": -0.03
+          }
+        ],
+        "carrier": [
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "carrier",
+            "component_id": "6E",
+            "component_label": "6E (IndiGo)",
+            "period_id": "2026-W44",
+            "weight": 0.56,
+            "component_index_prev": 107.0,
+            "component_index_curr": 115.6,
+            "contribution": 4.82
+          },
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "carrier",
+            "component_id": "AI",
+            "component_label": "AI (Air India)",
+            "period_id": "2026-W44",
+            "weight": 0.24,
+            "component_index_prev": 106.5,
+            "component_index_curr": 114.2,
+            "contribution": 1.85
+          },
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "carrier",
+            "component_id": "QP",
+            "component_label": "QP (Akasa Air)",
+            "period_id": "2026-W44",
+            "weight": 0.11,
+            "component_index_prev": 106.2,
+            "component_index_curr": 113.8,
+            "contribution": 0.84
+          },
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "carrier",
+            "component_id": "IX",
+            "component_label": "IX (Air India Express)",
+            "period_id": "2026-W44",
+            "weight": 0.09,
+            "component_index_prev": 106.8,
+            "component_index_curr": 113.9,
+            "contribution": 0.64
+          }
+        ],
+        "horizon": [
+          {
+            "series_id": "SER_A_H21_ALL_INCL",
+            "parent_level": "national",
+            "parent_entity_id": "IN",
+            "component_type": "horizon",
+            "component_id": "H21",
+            "component_label": "21-Day Advance Horizon (Headline)",
+            "period_id": "2026-W44",
+            "weight": 1.0,
+            "component_index_prev": 106.8,
+            "component_index_curr": 114.95,
+            "contribution": 8.15
+          }
+        ]
+      }
+    }
+  },
+  "methodology": {
+    "formula": "c_{k,t} = w_k * (I_{k,t} - I_{k,t-1}); sum_k c_{k,t} = I_t - I_{t-1} (exact additive reconciliation)",
+    "weights": "Stratified systematic PPS Horvitz-Thompson route weights",
+    "weight_provenance": "illustrative",
+    "data_origin": "real",
+    "proxies_used": [
+      "Illustrative route size measures (non-DGCA)",
+      "Within-route carrier observation shares"
+    ],
+    "caveats": [
+      "Carrier-level split uses within-sample observation share weights."
+    ]
+  }
+}

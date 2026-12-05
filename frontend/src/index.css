@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    background-color: #F8F9FA;
+    color: #0F172A;
+  }
+
+  .font-mono,
+  code,
+  pre,
+  kbd {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.375rem;
+}
+
+/* Hatched indicator for degraded/excluded run markers in HTML legends */
+.bg-degraded-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(153, 27, 27, 0.14),
+    rgba(153, 27, 27, 0.14) 4px,
+    rgba(254, 226, 226, 0.35) 4px,
+    rgba(254, 226, 226, 0.35) 8px
+  );
+}
