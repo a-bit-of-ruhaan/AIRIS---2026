@@ -131,39 +131,46 @@ def record_source_status(
 
 
 def append_raw_quotes(
-    conn: sqlite3.Connection,
+    conn: Any,
     *,
     run_id: str,
     quotes: Sequence[RawQuoteRecord],
     payload_origin: str = "real",
 ) -> list[int]:
-    """Append immutable raw_quote rows after verifying origin compatibility."""
+    """Append immutable raw_quote rows in batch after verifying origin compatibility."""
     assert_origin_compatible(conn, payload_origin)
-    inserted_ids: list[int] = []
-    for q in quotes:
-        cur = conn.execute(
-            """
-            INSERT INTO raw_quote (
-                run_id, source, collected_at, collection_date,
-                origin, destination, departure_date, horizon_days,
-                raw_json, parsed_fields_json
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """,
-            (
-                run_id,
-                q.source,
-                q.collected_at,
-                q.collection_date,
-                q.origin,
-                q.destination,
-                q.departure_date,
-                q.horizon_days,
-                json.dumps(q.raw_json, sort_keys=True),
-                json.dumps(q.parsed_fields_json, sort_keys=True),
-            ),
+    if not quotes:
+        return []
+    params = [
+        (
+            run_id,
+            q.source,
+            q.collected_at,
+            q.collection_date,
+            q.origin,
+            q.destination,
+            q.departure_date,
+            q.horizon_days,
+            json.dumps(q.raw_json, sort_keys=True),
+            json.dumps(q.parsed_fields_json, sort_keys=True),
         )
-        inserted_ids.append(int(cur.lastrowid))
-    return inserted_ids
+        for q in quotes
+    ]
+    conn.executemany(
+        """
+        INSERT INTO raw_quote (
+            run_id, source, collected_at, collection_date,
+            origin, destination, departure_date, horizon_days,
+            raw_json, parsed_fields_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        params,
+    )
+    rows = conn.execute(
+        "SELECT raw_id FROM raw_quote WHERE run_id = ? ORDER BY raw_id ASC",
+        (run_id,),
+    ).fetchall()
+    return [int(r[0]) for r in rows]
 
 
 def parse_quote_payload(raw_item: dict[str, Any], fallback_source: str | None = None) -> RawQuoteRecord:

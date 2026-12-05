@@ -151,6 +151,11 @@ class PostgresCompatConnection:
         cur = self._raw.execute(converted, tuple(params) if params else None)
         return PostgresCompatCursor(self, cur)
 
+    def executemany(self, sql: str, seq_of_params: Sequence[Sequence[Any]]) -> None:
+        converted = _qmark_to_pyformat(sql)
+        with self._raw.cursor() as cur:
+            cur.executemany(converted, [tuple(p) for p in seq_of_params])
+
     def executescript(self, script: str) -> None:
         self._raw.execute(script)
 
