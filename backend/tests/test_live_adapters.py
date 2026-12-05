@@ -193,6 +193,62 @@ def test_serpapi_google_flights_adapter(tmp_path: Path) -> None:
         ro.close()
 
 
+def test_serpapi_default_multi_horizon_builds_multi_period_series_b(tmp_path: Path) -> None:
+    from index.pipeline import compute_and_materialise_indexes
+    from normalise.parser import normalise_raw_quotes
+
+    db_path = tmp_path / "real.db"
+    assert cli_main(["init-db", "--origin", "real", "--db", str(db_path)]) == 0
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/search.json":
+            return httpx.Response(
+                200,
+                json={
+                    "best_flights": [
+                        {
+                            "price": 5200,
+                            "flights": [
+                                {
+                                    "airline": "IndiGo",
+                                    "flight_number": "6E 2134",
+                                    "travel_class": "Economy",
+                                    "departure_airport": {"id": "DEL", "time": "2026-12-25 08:30"},
+                                }
+                            ],
+                        }
+                    ]
+                },
+            )
+        return httpx.Response(404)
+
+    conn = get_rw_connection(db_path, expected_origin="real")
+    try:
+        res = collect_serpapi_live(
+            conn,
+            api_key="serp_test_key",
+            max_routes=2,
+            collection_date=date(2026, 12, 5),
+            transport=httpx.MockTransport(handler),
+            sleep_enabled=False,
+        )
+        assert res["status"] == "ok"
+        assert res["quotes_captured"] == 8  # 2 routes * 4 horizons (7, 14, 21, 30)
+        normalise_raw_quotes(conn, series_type="A", price_concept="all_inclusive")
+        compute_and_materialise_indexes(conn, series_types=("A", "B"))
+    finally:
+        conn.close()
+
+    ro = get_ro_connection(db_path, expected_origin="real")
+    try:
+        b_periods = ro.execute(
+            "SELECT DISTINCT period_id FROM index_value WHERE series_type = 'B' AND estimator = 'geks_jevons' ORDER BY period_id"
+        ).fetchall()
+        assert len(b_periods) == 4
+    finally:
+        ro.close()
+
+
 def test_travelpayouts_adapter(tmp_path: Path) -> None:
     db_path = tmp_path / "real.db"
     assert cli_main(["init-db", "--origin", "real", "--db", str(db_path)]) == 0
