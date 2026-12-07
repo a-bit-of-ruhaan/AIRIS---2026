@@ -185,8 +185,8 @@ export const CollectionLogPage: React.FC = () => {
       <PageHeader
         title="Data Collection & Politeness Log"
         subtitle="Shows which ticket sources worked, which blocked requests, which low-volume runs were thrown out, and proof that robots.txt rules were respected."
-        dataOrigin={logData?.methodology.data_origin ?? 'real'}
-        weightProvenance={logData?.methodology.weight_provenance ?? 'illustrative'}
+        dataOrigin={logData?.methodology.data_origin}
+        weightProvenance={logData?.methodology.weight_provenance}
       />
 
       {loading ? <LoadingSkeleton label="Loading collection & politeness audit..." /> : null}

@@ -237,8 +237,8 @@ export const LineagePage: React.FC = () => {
       <PageHeader
         title="Evidence Trail (Quote-by-Quote Audit)"
         subtitle="Trace any published index number down through 4 steps—from matched flight groups to individual ticket prices and raw saved JSON."
-        dataOrigin={data?.methodology.data_origin ?? 'real'}
-        weightProvenance={data?.methodology.weight_provenance ?? 'illustrative'}
+        dataOrigin={data?.methodology.data_origin}
+        weightProvenance={data?.methodology.weight_provenance}
       />
 
       {loading ? <LoadingSkeleton label="Loading 4-level lineage chain..." /> : null}
@@ -265,7 +265,7 @@ export const LineagePage: React.FC = () => {
             aria-label="Lineage audit levels"
             className="stat-card flex flex-wrap items-center gap-2 px-4 py-2.5 font-mono text-xs"
           >
-            <a href="#level-1" className="font-semibold text-[#0B3D91] hover:underline">
+            <a href="#level-1" className="font-semibold text-[#155f9d] hover:underline">
               1. Final Index [{data.index.index_id} · Grade {data.index.coverage_grade}]
             </a>
             <ChevronRight className="h-3.5 w-3.5 text-ink-muted" />
@@ -293,7 +293,7 @@ export const LineagePage: React.FC = () => {
                   Summary of the published week, its reliability grade, and how it was calculated.
                 </p>
                 <div className="mt-1.5 flex flex-wrap items-baseline gap-3">
-                  <span className="font-mono text-3xl font-bold text-[#0B3D91] tabular-nums">
+                  <span className="font-mono text-3xl font-bold text-[#155f9d] tabular-nums">
                     {data.index.value.toFixed(2)}
                   </span>
                   <span className="font-mono text-sm text-ink-secondary">
@@ -327,7 +327,7 @@ export const LineagePage: React.FC = () => {
                   value={cellFilter}
                   onChange={(e) => setCellFilter(e.target.value)}
                   placeholder="Filter route, carrier, fare basis..."
-                  className="rounded border border-border bg-canvas py-1.5 pl-8 pr-3 text-xs text-ink-primary focus:border-[#0B3D91] focus:outline-none"
+                  className="rounded border border-border bg-canvas py-1.5 pl-8 pr-3 text-xs text-ink-primary focus:border-[#269be8] focus:outline-none"
                 />
               </div>
             </div>
@@ -363,7 +363,7 @@ export const LineagePage: React.FC = () => {
                           setSelectedObsId(row.original.observations[0]?.obs_id ?? null);
                         }}
                         className={`cursor-pointer border-b border-border/70 transition-colors ${
-                          isSelected ? 'bg-[#0B3D91]/5' : 'hover:bg-slate-50'
+                          isSelected ? 'bg-sky-50' : 'hover:bg-slate-50'
                         }`}
                       >
                         {row.getVisibleCells().map((cell) => (
@@ -425,7 +425,7 @@ export const LineagePage: React.FC = () => {
                           key={row.id}
                           onClick={() => setSelectedObsId(row.original.obs_id)}
                           className={`cursor-pointer border-b border-border/70 transition-colors ${
-                            isSelected ? 'bg-[#0B3D91]/5' : 'hover:bg-slate-50'
+                            isSelected ? 'bg-sky-50' : 'hover:bg-slate-50'
                           }`}
                         >
                           {row.getVisibleCells().map((cell) => (

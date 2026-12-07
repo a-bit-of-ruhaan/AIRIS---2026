@@ -10,7 +10,7 @@ import { ApiErrorBanner, LoadingSkeleton } from '../components/stat/StateFeedbac
 import { StatusPill } from '../components/stat/StatusPill';
 
 const COMPONENT_PLAIN_HELP: Record<QualityComponent['key'], string> = {
-  matched_obs: 'Total valid ticket quotes matched across consecutive weeks.',
+  matched_obs: 'Number of tickets that could be compared with the previous week.',
   contributing_cells: 'Number of distinct route + airline + fare-type groups included.',
   thin_cell_share: 'Share of flight groups with fewer than 3 ticket quotes.',
   surrogate_share: 'Share of flights matched by time/stops instead of an exact fare code.',
@@ -54,10 +54,10 @@ export const QualityPage: React.FC = () => {
   return (
     <div>
       <PageHeader
-        title="Data Quality & Reliability Score"
-        subtitle="Checks 5 strict data-health rules. Like a weakest-link check, the lowest single score sets the overall grade (Grades A–D, no averaging)."
-        dataOrigin={data?.methodology.data_origin ?? 'real'}
-        weightProvenance={data?.methodology.weight_provenance ?? 'illustrative'}
+        title="Data Quality"
+        subtitle="Shows how much usable data supports each published number. The grade is set by the weakest part of the data."
+        dataOrigin={data?.methodology.data_origin}
+        weightProvenance={data?.methodology.weight_provenance}
       />
 
       {loading ? <LoadingSkeleton label="Loading 5-component quality diagnostics..." /> : null}
@@ -77,10 +77,10 @@ export const QualityPage: React.FC = () => {
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <div className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                  Published Release Quality · {data.period_id} ({data.index_id})
+                  Published value · {data.period_id} ({data.index_id})
                 </div>
                 <div className="mt-2 flex flex-wrap items-center gap-4">
-                  <span className="font-mono text-3xl font-bold text-[#0B3D91] tabular-nums">
+                  <span className="font-mono text-3xl font-bold text-[#155f9d] tabular-nums">
                     {data.value.toFixed(2)}
                   </span>
                   <GradeBadge grade={data.overall_grade} size="lg" showLabel />
@@ -91,7 +91,7 @@ export const QualityPage: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-4 rounded border border-border bg-canvas px-4 py-3 text-xs">
                 <div>
-                  <div className="text-ink-muted">95% Confidence Range</div>
+                  <div className="text-ink-muted">95% estimated range</div>
                   <div className="mt-0.5 font-mono font-semibold tabular-nums">
                     {data.ci_lower !== null && data.ci_upper !== null
                       ? `[${data.ci_lower.toFixed(2)}, ${data.ci_upper.toFixed(2)}]`
@@ -99,7 +99,7 @@ export const QualityPage: React.FC = () => {
                   </div>
                 </div>
                 <div>
-                  <div className="text-ink-muted">Price Spread Within Groups</div>
+                  <div className="text-ink-muted">Price spread within groups</div>
                   <div className="mt-0.5 font-mono font-semibold tabular-nums">
                     {data.dispersion.toFixed(4)}
                   </div>
@@ -118,10 +118,10 @@ export const QualityPage: React.FC = () => {
           <section>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-base font-bold text-ink-primary">
-                5 Data Health Checks (Weakest Link Sets the Grade)
+                Five checks behind the grade
               </h2>
               <span className="font-mono text-xs text-ink-secondary">
-                No averaging: the lowest single check sets the overall grade
+                The lowest-scoring check sets the grade
               </span>
             </div>
 
@@ -139,13 +139,13 @@ export const QualityPage: React.FC = () => {
                     data-testid={`quality-component-${comp.key}`}
                     className={`stat-card p-5 ${
                       comp.is_binding_worst
-                        ? 'border-2 border-[#0B3D91] ring-2 ring-[#0B3D91]/15'
+                        ? 'border-2 border-sky-400 ring-2 ring-sky-200'
                         : ''
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <h3 className="text-sm font-bold text-ink-primary">{comp.label}</h3>
+                        <h3 className="text-sm font-bold text-ink-primary">{comp.key === 'matched_obs' ? 'Matching tickets' : comp.label}</h3>
                         <p className="mt-0.5 text-[11px] text-ink-secondary">
                           {COMPONENT_PLAIN_HELP[comp.key]}
                         </p>
@@ -178,10 +178,10 @@ export const QualityPage: React.FC = () => {
                     {comp.is_binding_worst ? (
                       <div
                         data-testid="worst-component-badge"
-                        className="mt-3 flex items-center gap-1.5 rounded border border-[#0B3D91]/30 bg-[#0B3D91]/5 px-2.5 py-1.5 text-[11px] font-semibold text-[#0B3D91]"
+                        className="mt-3 flex items-center gap-1.5 rounded border border-sky-300 bg-sky-50 px-2.5 py-1.5 text-[11px] font-semibold text-[#155f9d]"
                       >
                         <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-                        Sets overall grade (worst-of rule — no averaging)
+                        Sets the grade: the weakest part of the data
                       </div>
                     ) : null}
                   </div>

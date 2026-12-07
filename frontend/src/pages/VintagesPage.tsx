@@ -71,8 +71,8 @@ export const VintagesPage: React.FC = () => {
           step: 'end',
           data: vals,
           symbolSize: 8,
-          lineStyle: { color: '#0B3D91', width: 2.5 },
-          itemStyle: { color: '#0B3D91' },
+          lineStyle: { color: '#155f9d', width: 2.5 },
+          itemStyle: { color: '#155f9d' },
         },
       ],
     };
@@ -83,8 +83,8 @@ export const VintagesPage: React.FC = () => {
       <PageHeader
         title="Revision History (How Numbers Updated)"
         subtitle="See if and why a week's published index changed—from its first early release to its final locked number."
-        dataOrigin={data?.methodology.data_origin ?? 'real'}
-        weightProvenance={data?.methodology.weight_provenance ?? 'illustrative'}
+        dataOrigin={data?.methodology.data_origin}
+        weightProvenance={data?.methodology.weight_provenance}
         actions={
           data ? (
             <div className="flex flex-wrap items-center gap-2">
@@ -157,7 +157,7 @@ export const VintagesPage: React.FC = () => {
                   value={sliderIndex}
                   onChange={(e) => setSliderIndex(Number(e.target.value))}
                   aria-label="Vintage timeline slider"
-                  className="w-full accent-[#0B3D91]"
+                  className="w-full accent-[#269be8]"
                 />
                 <div className="mt-1 flex justify-between font-mono text-[11px] text-ink-muted">
                   {vintages.map((v, idx) => (
@@ -186,7 +186,7 @@ export const VintagesPage: React.FC = () => {
               </div>
               <div className="rounded border border-border bg-canvas p-3">
                 <div className="text-[11px] uppercase text-ink-muted">Selected Release</div>
-                <div className="mt-1 font-mono text-xl font-bold text-[#0B3D91] tabular-nums">
+                <div className="mt-1 font-mono text-xl font-bold text-[#155f9d] tabular-nums">
                   {activeVintage.published_value.toFixed(2)}
                 </div>
               </div>
@@ -246,7 +246,7 @@ export const VintagesPage: React.FC = () => {
                       key={v.vintage_id}
                       onClick={() => setSliderIndex(idx)}
                       className={`cursor-pointer border-b border-border/70 ${
-                        idx === sliderIndex ? 'bg-[#0B3D91]/5' : 'hover:bg-slate-50'
+                        idx === sliderIndex ? 'bg-sky-50' : 'hover:bg-slate-50'
                       }`}
                     >
                       <td className="px-3 py-2.5 font-mono font-semibold">v{idx + 1}</td>

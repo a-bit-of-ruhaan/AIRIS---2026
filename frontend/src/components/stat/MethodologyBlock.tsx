@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronRight, FileText } from 'lucide-react';
 import type { MethodologyMetadata } from '../../api/types';
-import { OriginBanner } from './OriginBanner';
 
 export interface MethodologyBlockProps {
   methodology: MethodologyMetadata;
@@ -31,11 +30,6 @@ export const MethodologyBlock: React.FC<MethodologyBlockProps> = ({
         <div className="flex flex-wrap items-center gap-2.5">
           <FileText className="h-4 w-4 text-ink-secondary" aria-hidden="true" />
           <span className="text-sm font-semibold text-ink-primary">{title}</span>
-          <span className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-ink-secondary">
-            {methodology.weight_provenance === 'illustrative'
-              ? 'Weights: Illustrative (non-DGCA)'
-              : 'Weights: DGCA'}
-          </span>
         </div>
         <span className="inline-flex items-center gap-1 text-xs font-medium text-ink-secondary">
           {expanded ? 'Hide details' : 'Show formula & notes'}
@@ -49,14 +43,6 @@ export const MethodologyBlock: React.FC<MethodologyBlockProps> = ({
 
       {expanded ? (
         <div className="border-t border-border bg-slate-50/50 px-4 py-4 text-sm">
-          <div className="mb-3">
-            <OriginBanner
-              dataOrigin={methodology.data_origin}
-              weightProvenance={methodology.weight_provenance}
-              compact
-            />
-          </div>
-
           <dl className="grid gap-4 md:grid-cols-2">
             <div>
               <dt className="text-xs font-semibold uppercase tracking-wider text-ink-muted">

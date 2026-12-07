@@ -59,8 +59,8 @@ export const TruthLabChart: React.FC<TruthLabChartProps> = ({ series }) => {
           connectNulls: false,
           symbol: 'circle',
           symbolSize: 6,
-          lineStyle: { color: '#0B3D91', width: 2.5 },
-          itemStyle: { color: '#0B3D91' },
+          lineStyle: { color: '#155f9d', width: 2.5 },
+          itemStyle: { color: '#155f9d' },
         },
         {
           name: 'TPD (Second Estimator)',

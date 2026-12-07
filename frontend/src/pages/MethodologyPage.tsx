@@ -4,7 +4,6 @@ import {
   fetchIndexSeries,
   fetchSourcesStatus,
   getExportDownloadUrl,
-  isMockModeEnabled,
 } from '../api/client';
 import type { IndexSeriesResponse, SourcesStatusResponse } from '../api/types';
 import { PageHeader } from '../components/layout/PageHeader';
@@ -41,15 +40,14 @@ export const MethodologyPage: React.FC = () => {
   }, [reloadKey]);
 
   const validPeriodsCount = (indexData?.series ?? []).filter((p) => p.value !== null).length;
-  const mockMode = isMockModeEnabled();
 
   return (
     <div>
       <PageHeader
         title="How It Works, Honest Limits & Downloads"
         subtitle="Plain-English guide to the math formulas, known data limits, and direct CSV, JSON, and SDMX file downloads."
-        dataOrigin={indexData?.data_origin ?? 'real'}
-        weightProvenance={indexData?.methodology.weight_provenance ?? 'illustrative'}
+        dataOrigin={indexData?.data_origin}
+        weightProvenance={indexData?.methodology.weight_provenance}
       />
 
       {loading ? <LoadingSkeleton label="Loading methodology documentation..." /> : null}
@@ -199,8 +197,7 @@ export const MethodologyPage: React.FC = () => {
           <section className="stat-card p-5">
             <h2 className="mb-1 text-base font-bold text-ink-primary">Official Download Center</h2>
             <p className="mb-4 text-xs text-ink-secondary">
-              Export machine-readable releases directly from the FastAPI publication endpoints.
-              {mockMode ? ' (Start the FastAPI backend to download live generated exports.)' : ''}
+              Export machine-readable releases directly from the publication API.
             </p>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {[
@@ -233,10 +230,10 @@ export const MethodologyPage: React.FC = () => {
                   key={exp.label}
                   href={exp.href}
                   download={exp.filename}
-                  className="flex flex-col justify-between rounded border border-border bg-canvas p-3.5 transition-colors hover:border-[#0B3D91] hover:bg-slate-50"
+                  className="flex flex-col justify-between rounded border border-border bg-canvas p-3.5 transition-colors hover:border-sky-400 hover:bg-sky-50"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-xs font-bold text-[#0B3D91]">
+                    <div className="flex items-center justify-between text-xs font-bold text-[#155f9d]">
                       <span>{exp.label}</span>
                       <Download className="h-3.5 w-3.5" />
                     </div>

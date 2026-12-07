@@ -51,7 +51,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
       data-testid="empty-state"
     >
       <div className="flex items-center gap-2 text-ink-primary">
-        <Info className="h-4 w-4 text-[#0B3D91]" aria-hidden="true" />
+        <Info className="h-4 w-4 text-[#155f9d]" aria-hidden="true" />
         <h3 className="text-sm font-semibold">{title}</h3>
       </div>
       <p className="max-w-2xl text-sm text-ink-secondary">{description}</p>

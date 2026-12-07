@@ -2,11 +2,82 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: light;
+  --canvas: #f3f9ff;
+  --surface: #ffffff;
+  --surface-raised: #f8fbff;
+  --border: #d9e8f6;
+  --ink-primary: #142a42;
+  --ink-secondary: #526a83;
+  --ink-muted: #788da4;
+  --navy: #155f9d;
+  --accent: #269be8;
+  --good: #087a55;
+  --caution: #a45b08;
+  --problem: #b42332;
+  --shadow-card: 0 1px 2px rgb(22 74 119 / 4%), 0 8px 24px rgb(22 74 119 / 6%);
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: #111b2b;
+  --surface: #182538;
+  --surface-raised: #1d2c42;
+  --border: #304158;
+  --ink-primary: #e8eef8;
+  --ink-secondary: #b0bfd3;
+  --ink-muted: #8c9db5;
+  --navy: #a9c8ff;
+  --accent: #58b6ff;
+  --good: #6ed2a9;
+  --caution: #f1bd69;
+  --problem: #ff8290;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 15%), 0 10px 28px rgb(0 0 0 / 16%);
+}
+
+.min-h-screen.bg-canvas {
+  background-image: linear-gradient(135deg, #ffffff 0%, #f6faff 45%, #edf7ff 100%);
+}
+.dark .min-h-screen.bg-canvas { background-image: none; }
+.dark header.sticky { background: var(--surface) !important; }
+
+.dark .bg-white,
+.dark .bg-surface { background-color: var(--surface) !important; }
+.dark .bg-canvas { background-color: var(--canvas) !important; }
+.dark .bg-slate-50,
+.dark .bg-slate-100,
+.dark .bg-blue-50,
+.dark .bg-emerald-50,
+.dark .bg-amber-50,
+.dark .bg-red-50,
+.dark .bg-sky-50 { background-color: var(--surface-raised) !important; }
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-300 { border-color: var(--border) !important; }
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-slate-700,
+.dark .text-slate-600 { color: var(--ink-primary) !important; }
+.dark .text-slate-500,
+.dark .text-slate-400 { color: var(--ink-secondary) !important; }
+
 @layer base {
   html {
     font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-    background-color: #F8F9FA;
-    color: #0F172A;
+    background: var(--canvas);
+    color: var(--ink-primary);
+  }
+
+  body {
+    min-width: 320px;
+    background: var(--canvas);
+    color: var(--ink-primary);
+  }
+
+  *:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
   }
 
   .font-mono,
@@ -18,23 +89,65 @@
   }
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
+.tabular-nums { font-variant-numeric: tabular-nums; }
 
 .stat-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 0.375rem;
+  background: linear-gradient(145deg, var(--surface) 0%, var(--surface-raised) 100%);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
-/* Hatched indicator for degraded/excluded run markers in HTML legends */
+.stat-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgb(22 74 119 / 5%), 0 14px 32px rgb(22 74 119 / 9%);
+}
+
+header.sticky {
+  background: linear-gradient(105deg, #ffffff 0%, #f5faff 100%);
+}
+
+.stat-card table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--ink-primary);
+}
+.stat-card thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-raised);
+  color: var(--ink-secondary);
+  text-align: left;
+}
+.stat-card th,
+.stat-card td {
+  border-bottom: 1px solid var(--border);
+  padding: 10px 12px;
+}
+.stat-card tbody tr:nth-child(even) { background: color-mix(in srgb, var(--canvas) 58%, transparent); }
+
+.app-enter { animation: app-enter 220ms ease-out both; }
+@keyframes app-enter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .bg-degraded-hatch {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(153, 27, 27, 0.14),
-    rgba(153, 27, 27, 0.14) 4px,
-    rgba(254, 226, 226, 0.35) 4px,
-    rgba(254, 226, 226, 0.35) 8px
-  );
+  background-image: repeating-linear-gradient(-45deg, rgb(180 35 50 / 14%), rgb(180 35 50 / 14%) 4px, rgb(254 226 226 / 35%) 4px, rgb(254 226 226 / 35%) 8px);
+}
+
+.bg-missing-hatch {
+  background-image: repeating-linear-gradient(45deg, rgb(100 116 139 / 9%), rgb(100 116 139 / 9%) 4px, transparent 4px, transparent 8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

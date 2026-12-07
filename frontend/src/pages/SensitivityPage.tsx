@@ -56,8 +56,8 @@ export const SensitivityPage: React.FC = () => {
       <PageHeader
         title="Method & Assumption Checks"
         subtitle="Tests whether changing how we define fares, link weeks, or estimate prices changes the overall trend."
-        dataOrigin={data?.methodology.data_origin ?? 'real'}
-        weightProvenance={data?.methodology.weight_provenance ?? 'illustrative'}
+        dataOrigin={data?.methodology.data_origin}
+        weightProvenance={data?.methodology.weight_provenance}
       />
 
       {loading ? <LoadingSkeleton label="Loading sensitivity series..." /> : null}
@@ -81,7 +81,7 @@ export const SensitivityPage: React.FC = () => {
                 onClick={() => setTab(t.id)}
                 className={`rounded border px-3.5 py-2 text-xs font-semibold transition-colors ${
                   tab === t.id
-                    ? 'border-[#0B3D91] bg-[#0B3D91] text-white'
+                    ? 'border-sky-600 bg-sky-700 text-white'
                     : 'border-border bg-surface text-ink-secondary hover:bg-slate-50'
                 }`}
               >

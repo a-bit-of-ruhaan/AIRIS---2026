@@ -1,6 +1,7 @@
 import type { Config } from 'tailwindcss';
 
 const config: Config = {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
@@ -9,16 +10,16 @@ const config: Config = {
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        canvas: '#F8F9FA',
-        surface: '#FFFFFF',
-        border: '#E2E8F0',
+        canvas: 'var(--canvas)',
+        surface: 'var(--surface)',
+        border: 'var(--border)',
         ink: {
-          primary: '#0F172A',
-          secondary: '#475569',
-          muted: '#64748B',
+          primary: 'var(--ink-primary)',
+          secondary: 'var(--ink-secondary)',
+          muted: 'var(--ink-muted)',
         },
         series: {
-          geks: '#0B3D91',
+          geks: '#155f9d',
           tpd: '#0D9488',
           naive: '#94A3B8',
           truth: '#111827',

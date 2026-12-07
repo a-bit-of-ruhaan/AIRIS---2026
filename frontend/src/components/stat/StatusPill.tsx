@@ -13,14 +13,14 @@ export interface StatusPillProps {
 }
 
 const PILL_STYLES: Record<PillVariant, string> = {
-  provisional: 'bg-amber-50 text-amber-900 border-amber-300',
-  revised: 'bg-sky-50 text-sky-900 border-sky-300',
-  final: 'bg-emerald-50 text-emerald-900 border-emerald-300',
-  working: 'bg-[#D1FAE5] text-[#065F46] border-[#6EE7B7]',
-  ok: 'bg-[#D1FAE5] text-[#065F46] border-[#6EE7B7]',
-  degraded: 'bg-[#FEF3C7] text-[#92400E] border-[#FCD34D]',
-  blocked: 'bg-[#FEE2E2] text-[#991B1B] border-[#FCA5A5]',
-  failed: 'bg-[#FEE2E2] text-[#991B1B] border-[#FCA5A5]',
+  provisional: 'bg-amber-50 text-amber-900 border-amber-300 dark:bg-amber-950 dark:text-amber-200 dark:border-amber-800',
+  revised: 'bg-sky-50 text-sky-900 border-sky-300 dark:bg-sky-950 dark:text-sky-200 dark:border-sky-800',
+  final: 'bg-emerald-50 text-emerald-900 border-emerald-300 dark:bg-emerald-950 dark:text-emerald-200 dark:border-emerald-800',
+  working: 'bg-emerald-50 text-emerald-900 border-emerald-300 dark:bg-emerald-950 dark:text-emerald-200 dark:border-emerald-800',
+  ok: 'bg-emerald-50 text-emerald-900 border-emerald-300 dark:bg-emerald-950 dark:text-emerald-200 dark:border-emerald-800',
+  degraded: 'bg-amber-50 text-amber-900 border-amber-300 dark:bg-amber-950 dark:text-amber-200 dark:border-amber-800',
+  blocked: 'bg-red-50 text-red-900 border-red-300 dark:bg-red-950 dark:text-red-200 dark:border-red-800',
+  failed: 'bg-red-50 text-red-900 border-red-300 dark:bg-red-950 dark:text-red-200 dark:border-red-800',
 };
 
 const DEFAULT_LABELS: Record<PillVariant, string> = {
@@ -41,7 +41,8 @@ export const StatusPill: React.FC<StatusPillProps> = ({ status, label }) => {
   return (
     <span
       data-testid={`status-pill-${status}`}
-      className={`inline-flex items-center rounded border px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider ${style}`}
+      title={status === 'provisional' ? 'Provisional: may be updated as more data arrives.' : undefined}
+      className={`inline-flex items-center rounded-md border px-2 py-1 font-sans text-[11px] font-semibold ${style}`}
     >
       {display}
     </span>

@@ -23,33 +23,33 @@ export const OriginBanner: React.FC<OriginBannerProps> = ({
       {isSynthetic ? (
         <span
           data-testid="origin-pill-synthetic"
-          className="inline-flex items-center gap-1.5 rounded border border-amber-400 bg-amber-100 px-2.5 py-1 font-mono text-xs font-semibold tracking-wide text-amber-950"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400 bg-amber-100 px-2.5 py-1 font-sans text-xs font-semibold text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200"
         >
-          <AlertTriangle className="h-3.5 w-3.5 text-amber-800" aria-hidden="true" />
-          SYNTHETIC TRUTH LAB — NOT REAL FARES
+          <AlertTriangle className="h-3.5 w-3.5 text-amber-800 dark:text-amber-200" aria-hidden="true" />
+          Synthetic data · not real fares
         </span>
       ) : (
         <span
           data-testid="origin-pill-real"
-          className="inline-flex items-center gap-1.5 rounded border border-slate-300 bg-slate-100 px-2.5 py-1 font-mono text-xs font-semibold tracking-wide text-[#0B3D91]"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 font-sans text-xs font-semibold text-[#155f9d] dark:border-slate-600 dark:bg-slate-800 dark:text-blue-200"
         >
-          <Database className="h-3.5 w-3.5 text-[#0B3D91]" aria-hidden="true" />
-          DATA ORIGIN: REAL COLLECTION
+          <Database className="h-3.5 w-3.5 text-[#155f9d] dark:text-blue-200" aria-hidden="true" />
+          Data origin: Real collection
         </span>
       )}
 
       {weightProvenance === 'illustrative' ? (
         <span
           data-testid="weight-provenance-tag"
-          className="inline-flex items-center gap-1.5 rounded border border-amber-300 bg-amber-50 px-2.5 py-1 font-mono text-xs font-medium text-amber-900"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 font-sans text-xs font-medium text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200"
         >
           <Scale className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
-          Weights: Illustrative (non-DGCA)
+          Weights: Illustrative (not DGCA)
         </span>
       ) : weightProvenance === 'DGCA' ? (
         <span
           data-testid="weight-provenance-tag"
-          className="inline-flex items-center gap-1.5 rounded border border-emerald-300 bg-emerald-50 px-2.5 py-1 font-mono text-xs font-medium text-emerald-900"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1 font-sans text-xs font-medium text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"
         >
           <Scale className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
           Weights: Official DGCA ASKM

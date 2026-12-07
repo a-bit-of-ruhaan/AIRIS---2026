@@ -61,8 +61,8 @@ export const TruthLabPage: React.FC = () => {
       <PageHeader
         title="Synthetic Truth Lab"
         subtitle="Tests how accurately GEKS-Jevons, TPD, and Naive Mean recover the known true price trend under 6 tough scenarios."
-        dataOrigin="synthetic"
-        weightProvenance={data?.methodology.weight_provenance ?? 'illustrative'}
+        dataOrigin={data?.data_origin}
+        weightProvenance={data?.methodology.weight_provenance}
       />
 
       {loading ? <LoadingSkeleton label="Loading synthetic Truth Lab scenarios..." /> : null}
@@ -86,7 +86,7 @@ export const TruthLabPage: React.FC = () => {
                 onClick={() => setSelectedScenario(sc.scenario)}
                 className={`rounded border px-3 py-2 font-mono text-xs font-semibold transition-colors ${
                   sc.scenario === activeScenario.scenario
-                    ? 'border-[#0B3D91] bg-[#0B3D91] text-white'
+                    ? 'border-sky-600 bg-sky-700 text-white'
                     : 'border-border bg-surface text-ink-secondary hover:bg-slate-50'
                 }`}
               >

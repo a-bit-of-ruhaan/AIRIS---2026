@@ -56,7 +56,7 @@ export const DecompositionChart: React.FC<DecompositionChartProps> = ({ points }
           type: 'bar',
           stack: 'decomp',
           data: matched,
-          itemStyle: { color: '#0B3D91' },
+          itemStyle: { color: '#155f9d' },
           barMaxWidth: 26,
         },
         {

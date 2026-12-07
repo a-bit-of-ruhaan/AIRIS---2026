@@ -1,6 +1,14 @@
-import React from 'react';
+import React, { createContext, useContext, useEffect } from 'react';
 import type { DataOrigin, WeightProvenance } from '../../api/types';
-import { OriginBanner } from '../stat/OriginBanner';
+
+export interface TrustMetadata {
+  dataOrigin?: DataOrigin;
+  weightProvenance?: WeightProvenance;
+}
+
+export const TrustMetadataContext = createContext<{
+  updateTrustMetadata: (metadata: TrustMetadata) => void;
+} | null>(null);
 
 export interface PageHeaderProps {
   title: string;
@@ -17,18 +25,17 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   weightProvenance,
   actions,
 }) => {
+  const updateTrustMetadata = useContext(TrustMetadataContext)?.updateTrustMetadata;
+
+  useEffect(() => {
+    updateTrustMetadata?.({ dataOrigin, weightProvenance });
+  }, [dataOrigin, weightProvenance, updateTrustMetadata]);
+
   return (
-    <div className="mb-6 flex flex-col gap-3 border-b border-border pb-4 md:flex-row md:items-end md:justify-between">
+    <div className="mb-6 flex flex-col gap-4 border-b border-border pb-5 md:flex-row md:items-end md:justify-between">
       <div className="space-y-1.5">
-        {dataOrigin ? (
-          <OriginBanner
-            dataOrigin={dataOrigin}
-            weightProvenance={weightProvenance}
-            compact
-          />
-        ) : null}
-        <h1 className="text-2xl font-bold tracking-tight text-ink-primary">{title}</h1>
-        <p className="max-w-3xl text-sm text-ink-secondary">{subtitle}</p>
+        <h1 className="text-2xl font-bold tracking-tight text-ink-primary md:text-[28px]">{title}</h1>
+        <p className="max-w-3xl text-sm leading-relaxed text-ink-secondary">{subtitle}</p>
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </div>

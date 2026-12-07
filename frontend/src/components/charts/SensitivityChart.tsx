@@ -20,8 +20,8 @@ export const SensitivityChart: React.FC<SensitivityChartProps> = ({ points, tab 
               type: 'line',
               data: points.map((p) => p.all_inclusive),
               connectNulls: false,
-              lineStyle: { color: '#0B3D91', width: 2.5 },
-              itemStyle: { color: '#0B3D91' },
+              lineStyle: { color: '#155f9d', width: 2.5 },
+              itemStyle: { color: '#155f9d' },
             },
             {
               name: 'Base Fare Only (Excl. UDF/ASF/GST)',
@@ -39,8 +39,8 @@ export const SensitivityChart: React.FC<SensitivityChartProps> = ({ points, tab 
                 type: 'line',
                 data: points.map((p) => p.mean_splice),
                 connectNulls: false,
-                lineStyle: { color: '#0B3D91', width: 2.5 },
-                itemStyle: { color: '#0B3D91' },
+                lineStyle: { color: '#155f9d', width: 2.5 },
+                itemStyle: { color: '#155f9d' },
               },
               {
                 name: 'Movement Splice',
@@ -65,8 +65,8 @@ export const SensitivityChart: React.FC<SensitivityChartProps> = ({ points, tab 
                 type: 'line',
                 data: points.map((p) => p.geks_jevons),
                 connectNulls: false,
-                lineStyle: { color: '#0B3D91', width: 2.5 },
-                itemStyle: { color: '#0B3D91' },
+                lineStyle: { color: '#155f9d', width: 2.5 },
+                itemStyle: { color: '#155f9d' },
               },
               {
                 name: 'TPD (Second Estimator)',

@@ -57,8 +57,8 @@ export const MovementPage: React.FC = () => {
       <PageHeader
         title="Why Did Prices Move?"
         subtitle="See which routes or airlines pushed prices up or down—and separate true fare increases from cheap seats selling out."
-        dataOrigin={contrib?.methodology.data_origin ?? 'real'}
-        weightProvenance={contrib?.methodology.weight_provenance ?? 'illustrative'}
+        dataOrigin={contrib?.methodology.data_origin}
+        weightProvenance={contrib?.methodology.weight_provenance}
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <select
@@ -82,7 +82,7 @@ export const MovementPage: React.FC = () => {
                   onClick={() => setDimension(dim)}
                   className={`rounded px-3 py-1.5 text-xs font-semibold capitalize ${
                     dimension === dim
-                      ? 'bg-[#0B3D91] text-white'
+                      ? 'bg-[#155f9d] text-white'
                       : 'text-ink-secondary hover:bg-slate-50'
                   }`}
                 >
@@ -107,7 +107,7 @@ export const MovementPage: React.FC = () => {
       {!loading && !error && contrib && decomp ? (
         <div className="space-y-6">
           {/* Additive Reconciliation Readout */}
-          <div className="stat-card flex flex-wrap items-center justify-between gap-4 border-l-4 border-l-[#0B3D91] px-5 py-4">
+          <div className="stat-card flex flex-wrap items-center justify-between gap-4 border-l-4 border-l-[#269be8] px-5 py-4">
             <div className="flex items-center gap-2.5">
               <CheckCircle2 className="h-5 w-5 text-[#065F46]" />
               <div>
@@ -126,7 +126,7 @@ export const MovementPage: React.FC = () => {
               <span>
                 Curr: <strong>{contrib.total_index_curr.toFixed(2)}</strong>
               </span>
-              <span className="rounded border border-slate-300 bg-canvas px-2.5 py-1 font-bold text-[#0B3D91]">
+              <span className="rounded border border-slate-300 bg-canvas px-2.5 py-1 font-bold text-[#155f9d]">
                 Sum of parts = {contrib.sum_of_contributions >= 0 ? '+' : ''}
                 {contrib.sum_of_contributions.toFixed(2)} pts · Total Change ={' '}
                 {contrib.total_movement_pts >= 0 ? '+' : ''}

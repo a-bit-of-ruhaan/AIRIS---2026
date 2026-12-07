@@ -8,42 +8,51 @@ import {
   fetchSyntheticCheck,
 } from '../api/client';
 
-describe('API client mock fallback and typed parsing', () => {
+describe('API client', () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
 
-  it('returns coherent Series A & Series B mock fixtures when useMocks=true', async () => {
-    const seriesA = await fetchIndexSeries({ seriesType: 'A' }, { useMocks: true });
-    expect(seriesA.data_origin).toBe('real');
-    expect(seriesA.series_type).toBe('A');
-    expect(seriesA.series.some((p) => p.is_degraded_excluded)).toBe(true);
-    expect(seriesA.series.some((p) => p.is_missing_gap)).toBe(true);
+  it('requests index data from the backend using the selected query', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify({ data_origin: 'real', series: [] }), { status: 200 })
+    );
 
-    const seriesB = await fetchIndexSeries({ seriesType: 'B' }, { useMocks: true });
-    expect(seriesB.series_type).toBe('B');
-    expect(seriesB.series.length).toBeGreaterThanOrEqual(2);
+    await fetchIndexSeries({ seriesType: 'B', stratum: 'metro_trunk' });
+
+    expect(fetchSpy).toHaveBeenCalledOnce();
+    expect(String(fetchSpy.mock.calls[0]?.[0])).toContain(
+      '/index?series_type=B&stratum=metro_trunk'
+    );
   });
 
-  it('reconciles additive contributions and preserves synthetic origin isolation', async () => {
-    const contrib = await fetchContributions('idx_A_geks_2026W48', 'route', '2026-W48', {
-      useMocks: true,
-    });
-    expect(Math.abs(contrib.reconciliation_diff)).toBeLessThan(0.01);
+  it('requests contribution and quality values from backend endpoints', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(async () =>
+      new Response(JSON.stringify({}), { status: 200 })
+    );
 
-    const synth = await fetchSyntheticCheck({ useMocks: true });
-    expect(synth.data_origin).toBe('synthetic');
-    expect(synth.scenarios).toHaveLength(6);
+    await fetchContributions('index/one', 'carrier', '2026-W48');
+    await fetchQuality('index/one');
+
+    expect(String(fetchSpy.mock.calls[0]?.[0])).toContain(
+      '/index/index%2Fone/contributions?dimension=carrier&period_id=2026-W48'
+    );
+    expect(String(fetchSpy.mock.calls[1]?.[0])).toContain('/index/index%2Fone/quality');
   });
 
-  it('separates robots_allowed and request_succeeded in collection log mock', async () => {
-    const log = await fetchCollectionLog({ useMocks: true });
-    const blocked = log.request_logs.find((r) => r.robots_allowed && !r.request_succeeded);
-    expect(blocked).toBeDefined();
-    expect(blocked?.http_status).toBe(403);
+  it('requests collection and synthetic-lab data from the backend', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(async () =>
+      new Response(JSON.stringify({}), { status: 200 })
+    );
+
+    await fetchCollectionLog();
+    await fetchSyntheticCheck();
+
+    expect(String(fetchSpy.mock.calls[0]?.[0])).toContain('/collection/log');
+    expect(String(fetchSpy.mock.calls[1]?.[0])).toContain('/synthetic/check');
   });
 
-  it('raises ApiClientError when live fetch fails', async () => {
+  it('raises ApiClientError when the backend request fails', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(
       new Response(JSON.stringify({ detail: 'Database offline' }), {
         status: 503,
@@ -51,8 +60,6 @@ describe('API client mock fallback and typed parsing', () => {
       })
     );
 
-    await expect(fetchQuality('idx_missing', { useMocks: false })).rejects.toBeInstanceOf(
-      ApiClientError
-    );
+    await expect(fetchQuality('idx_missing')).rejects.toBeInstanceOf(ApiClientError);
   });
 });

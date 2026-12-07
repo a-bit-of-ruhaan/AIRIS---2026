@@ -13,28 +13,28 @@ const GRADE_STYLE_MAP: Record<
   { text: string; bg: string; border: string; label: string }
 > = {
   A: {
-    text: 'text-[#065F46]',
-    bg: 'bg-[#D1FAE5]',
-    border: 'border-[#6EE7B7]',
-    label: 'High Coverage',
+    text: 'text-emerald-900 dark:text-emerald-200',
+    bg: 'bg-emerald-100 dark:bg-emerald-950',
+    border: 'border-emerald-300 dark:border-emerald-800',
+    label: 'Very good',
   },
   B: {
-    text: 'text-[#1E40AF]',
-    bg: 'bg-[#DBEAFE]',
-    border: 'border-[#93C5FD]',
-    label: 'Moderate Coverage',
+    text: 'text-teal-900 dark:text-teal-200',
+    bg: 'bg-teal-100 dark:bg-teal-950',
+    border: 'border-teal-300 dark:border-teal-800',
+    label: 'Good',
   },
   C: {
-    text: 'text-[#92400E]',
-    bg: 'bg-[#FEF3C7]',
-    border: 'border-[#FCD34D]',
-    label: 'Limited Coverage',
+    text: 'text-amber-900 dark:text-amber-200',
+    bg: 'bg-amber-100 dark:bg-amber-950',
+    border: 'border-amber-300 dark:border-amber-800',
+    label: 'Fair',
   },
   D: {
-    text: 'text-[#991B1B]',
-    bg: 'bg-[#FEE2E2]',
-    border: 'border-[#FCA5A5]',
-    label: 'Insufficient / Excluded',
+    text: 'text-red-900 dark:text-red-200',
+    bg: 'bg-red-100 dark:bg-red-950',
+    border: 'border-red-300 dark:border-red-800',
+    label: 'Limited',
   },
 };
 
